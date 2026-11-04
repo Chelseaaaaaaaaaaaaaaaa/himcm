@@ -1,0 +1,164 @@
+#!/usr/bin/env bash
+# Publish this checkout's selected work to its GitHub remote. Requires Git + Bash.
+set -euo pipefail
+
+usage() {
+  cat <<'USAGE'
+Usage:
+  ./publish "Describe your changes" [path ...]
+  ./publish --progress "What you did, found, or will do next"
+  ./publish --help
+
+Without paths, publishes drafts/, progress/, research/, code/, figures/, and data/.
+With paths, publishes only those files or folders (relative to this repository).
+--progress also creates a dated Markdown entry in progress/.
+
+The command commits selected work, fetches and merges updates to this branch,
+and pushes the current branch to GitHub. It never force-pushes. Your commit stays on this computer
+if the network or push fails; fix the problem and run the command again.
+USAGE
+}
+
+die() {
+  printf 'publish: %s\n' "$*" >&2
+  exit 1
+}
+
+if [[ ${1:-} == --help || ${1:-} == -h ]]; then
+  usage
+  exit 0
+fi
+if [[ $# -eq 0 ]]; then
+  usage >&2
+  exit 2
+fi
+
+progress_text=''
+is_progress=false
+case "$1" in
+  --progress)
+    [[ $# -eq 2 ]] || die '--progress needs exactly one quoted progress update.'
+    is_progress=true
+    progress_text=$2
+    message="Progress update ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+    shift 2
+    ;;
+  --)
+    shift
+    [[ $# -gt 0 ]] || die 'A quoted commit message is required after --.'
+    message=$1
+    shift
+    ;;
+  --*) die "Unknown option: $1. Run ./publish --help." ;;
+  *) message=$1; shift ;;
+esac
+case "$message" in
+  *[![:space:]]*) ;;
+  *) die 'The commit message must not be empty.' ;;
+esac
+# A blank --progress argument must not create an empty progress file.
+if [[ "$is_progress" == true ]]; then
+  case "$progress_text" in
+    *[![:space:]]*) ;;
+    *) die 'The progress update must not be blank.' ;;
+  esac
+fi
+
+command -v git >/dev/null 2>&1 || die 'Git is required. Install Git or GitHub Desktop first.'
+repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+cd -- "$repo_dir"
+git_root=$(git rev-parse --show-toplevel 2>/dev/null) || die 'This folder is not a Git checkout. Clone the himcm repository first.'
+git_root=$(CDPATH= cd -- "$git_root" && pwd -P)
+[[ "$git_root" == "$repo_dir" ]] || die 'The publish command must live at the root of the himcm Git checkout.'
+
+branch=$(git symbolic-ref --quiet --short HEAD) || die 'You are on a detached HEAD. Switch to a branch before publishing.'
+for state in MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD rebase-merge rebase-apply; do
+  state_path=$(git rev-parse --git-path "$state")
+  [[ ! -e "$state_path" ]] || die 'A merge, rebase, or cherry-pick is unfinished. Run git status and finish or abort it first.'
+done
+[[ -z "$(git ls-files --unmerged)" ]] || die 'Unresolved conflicts exist. Run git status and resolve them first.'
+
+remote=$(git config --get "branch.$branch.remote" || true)
+if [[ -z "$remote" ]]; then
+  if git remote get-url origin >/dev/null 2>&1; then
+    remote=origin
+  else
+    die 'No origin remote is configured. Add the GitHub repository with git remote add origin URL.'
+  fi
+fi
+[[ "$remote" != . ]] || die 'This branch tracks a local branch. Configure a GitHub upstream before publishing.'
+git remote get-url "$remote" >/dev/null 2>&1 || die "The configured remote '$remote' does not exist."
+# Always publish the current branch by name. A feature branch may have inherited
+# main as its upstream; that must never make this shortcut push into main.
+remote_ref=refs/heads/$branch
+
+paths=()
+if [[ $# -gt 0 ]]; then
+  for path in "$@"; do
+    # Literal repository paths only: do not accept Git pathspec magic or escapes.
+    case "$path" in
+      ''|/*|..|../*|*/../*|*/..|:*) die "Use a relative path inside this repository: $path" ;;
+    esac
+    paths+=("$path")
+  done
+else
+  for path in drafts progress research code figures data; do
+    if [[ -e "$path" ]] || [[ -n "$(git ls-files -- "$path")" ]]; then
+      paths+=("$path")
+    fi
+  done
+fi
+
+if [[ "$is_progress" == true ]]; then
+  mkdir -p progress
+  stamp=$(date -u '+%Y-%m-%dT%H%M%SZ')
+  entry="progress/$stamp.md"
+  suffix=1
+  while [[ -e "$entry" ]]; do
+    entry="progress/$stamp-$suffix.md"
+    suffix=$((suffix + 1))
+  done
+  printf '# Progress — %s\n\n%s\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "$progress_text" > "$entry"
+  printf 'Created %s\n' "$entry"
+  # progress/ may not have existed when the default path list was assembled.
+  found_progress=false
+  for path in ${paths[@]+"${paths[@]}"}; do
+    [[ "$path" != progress ]] || found_progress=true
+  done
+  if [[ "$found_progress" == false ]]; then
+    paths+=(progress)
+  fi
+fi
+
+if [[ ${#paths[@]} -gt 0 ]]; then
+  git --literal-pathspecs add -- "${paths[@]}" || die 'Could not stage the selected paths. Your files are still on this computer.'
+  if ! git --literal-pathspecs diff --cached --quiet -- "${paths[@]}"; then
+    # --only keeps unrelated staged files out of the published commit.
+    git --literal-pathspecs commit --only -m "$message" -- "${paths[@]}" || die 'The commit failed. Check the Git message above; your files are preserved.'
+  else
+    printf 'No new changes in the selected paths. Checking for saved commits and team updates.\n'
+  fi
+else
+  printf 'No draft folders exist yet. Checking for saved commits and team updates.\n'
+fi
+
+printf 'Checking %s for team updates…\n' "$remote"
+remote_exists=0
+git ls-remote --exit-code --heads "$remote" "$remote_ref" >/dev/null || remote_exists=$?
+case "$remote_exists" in
+  0)
+    git fetch --no-tags "$remote" "$remote_ref" || die 'Fetch failed. Your local commit is saved. Reconnect and run ./publish again.'
+    if ! git merge --no-edit FETCH_HEAD; then
+      printf '\npublish: Your commit is saved locally, but team changes need attention.\n' >&2
+      printf 'Run git status. Resolve any conflicts, then git add the resolved files and git commit.\n' >&2
+      printf 'If Git reports other local changes blocking the merge, publish or save those changes first.\n' >&2
+      printf 'Then run ./publish "Continue publishing" again.\n' >&2
+      exit 1
+    fi
+    ;;
+  2) printf 'The remote branch is new; publishing its first commit.\n' ;;
+  *) die 'Could not reach the remote. Your local commit is saved. Reconnect and run ./publish again.' ;;
+esac
+
+git push --set-upstream "$remote" "HEAD:$remote_ref" || die 'Push failed. Your local commit is saved. Run ./publish again to fetch any newer team changes and retry.'
+printf '\nPublished %s to %s (%s).\n' "$branch" "$remote" "${remote_ref#refs/heads/}"
