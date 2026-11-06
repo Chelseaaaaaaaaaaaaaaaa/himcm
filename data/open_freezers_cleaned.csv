@@ -1,0 +1,281 @@
+brand,basic_model,individual_models,case_family,condensing_unit,rating_temperature_f,display_area_ft2,daily_energy_kwh_per_day
+Arneg,Ankara G3 - 1875 mm - F,96166006US,Horizontal Open (HZO),Remote (RC),0,23.88,12.73
+Arneg,Ankara G3 - 2500 mm - F,96166008US,Horizontal Open (HZO),Remote (RC),0,31.84,16.97
+Arneg,Ankara G3 - 3750 mm - F,96166012US,Horizontal Open (HZO),Remote (RC),0,47.76,25.46
+Arneg,Bilbao - 1875 mm,96165026US,Horizontal Open (HZO),Remote (RC),-15,27.22,17.32
+Arneg,Bilbao - 1875 mm - F,96165026US,Horizontal Open (HZO),Remote (RC),0,27.22,16.13
+Arneg,Bilbao - 2500 mm,96165028US,Horizontal Open (HZO),Remote (RC),-15,35.71,22.38
+Arneg,Bilbao - 2500 mm - F,96165028US,Horizontal Open (HZO),Remote (RC),0,35.71,20.8
+Arneg,Bilbao - 3750 mm,96165032US,Horizontal Open (HZO),Remote (RC),-15,52.68,32.42
+Arneg,Bilbao - 3750 mm - F,96165032US,Horizontal Open (HZO),Remote (RC),0,52.68,30.06
+Arneg,Laval 4 G4 R290 1200 BT/TN - L,96739321US,Horizontal Open (HZO),Self-Contained (SC),0,21.01,23.69
+Arneg,Laval 4 G4 R290 1800 BT/TN - L,96785523US,Horizontal Open (HZO),Self-Contained (SC),0,29.29,37.24
+Arneg,Laval 4 G4 R290 2400 BT/TN - L,96785524US,Horizontal Open (HZO),Self-Contained (SC),0,37.58,44.43
+Arneg,Laval 4 G4 R290 880 BT/TN - L,96739320US,Horizontal Open (HZO),Self-Contained (SC),0,16.78,18.62
+Arneg,Laval G2 - 1200 mm - 4' - F,96365921US,Horizontal Open (HZO),Self-Contained (SC),0,13.11,22.18
+Arneg,Laval G2 - 1800 mm - 6' - F,96365923US,Horizontal Open (HZO),Self-Contained (SC),0,18.57,28.79
+Arneg,Laval G2 - 2400 mm - 8' - F,96365924US,Horizontal Open (HZO),Self-Contained (SC),0,33.55,42.74
+Arneg,Laval G2 R290 1200 BT/TN - F,96382921US,Horizontal Open (HZO),Self-Contained (SC),0,13.11,21.74
+Arneg,Laval G2 R290 1200 BT/TN - F,96725721US,Horizontal Open (HZO),Self-Contained (SC),0,13.11,22.73
+Arneg,Laval G2 R290 1800 BT/TN - F,96382923US,Horizontal Open (HZO),Self-Contained (SC),0,18.57,32.39
+Arneg,Laval G2 R290 1800 BT/TN - F,96725723US,Horizontal Open (HZO),Self-Contained (SC),0,18.57,36.18
+Arneg,Laval G2 R290 2400 BT/TN - F,96382924US,Horizontal Open (HZO),Self-Contained (SC),0,33.55,38.95
+Arneg,M1WSC R290 8 Ft DT,96185079US,Horizontal Open (HZO),Self-Contained (SC),0,32.17,40.7
+Arneg,Madrid - 1875 mm,96165086US,Horizontal Open (HZO),Remote (RC),-15,15.62,11.7
+Arneg,Madrid - 1875 mm - F,96165086US,Horizontal Open (HZO),Remote (RC),0,15.62,10.63
+Arneg,Madrid - 2500 mm,96165088US,Horizontal Open (HZO),Remote (RC),-15,20.83,15.64
+Arneg,Madrid - 2500 mm - F,96165088US,Horizontal Open (HZO),Remote (RC),0,20.83,14.21
+Arneg,Madrid - 3750 mm,96165092US,Horizontal Open (HZO),Remote (RC),-15,31.24,23.51
+Arneg,Madrid - 3750 mm - F,96165092US,Horizontal Open (HZO),Remote (RC),0,31.24,21.37
+Arneg,Malmoe  - 1875 mm,96165006US,Horizontal Open (HZO),Remote (RC),-15,48.72,24.24
+Arneg,Malmoe - 1875 mm - F,96165006US,Horizontal Open (HZO),Remote (RC),0,48.72,21.13
+Arneg,Malmoe - 2500 mm,96165008US,Horizontal Open (HZO),Remote (RC),-15,62.56,31.64
+Arneg,Malmoe - 2500 mm - F,96165008US,Horizontal Open (HZO),Remote (RC),0,62.56,27.49
+Arneg,Malmoe - 3750 mm,96164012US,Horizontal Open (HZO),Remote (RC),-15,90.24,46.36
+Arneg,Malmoe - 3750 mm - F,96164012US,Horizontal Open (HZO),Remote (RC),0,90.24,40.13
+Arneg,Malmoe - Head,96165007US,Horizontal Open (HZO),Remote (RC),-15,28.15,15.02
+Arneg,Malmoe - Head - F,96165007US,Horizontal Open (HZO),Remote (RC),0,28.15,13.22
+Arneg,Malmoe M1 - 8ft -Head - F,96185165US,Horizontal Open (HZO),Remote (RC),0,19.91,14.79
+Arneg,Mini Malmoe - 1875 mm,96165066US,Horizontal Open (HZO),Remote (RC),-15,34.96,24.36
+Arneg,Mini Malmoe - 1875 mm - F,96165066US,Horizontal Open (HZO),Remote (RC),0,34.96,22.53
+Arneg,Mini Malmoe - 2500 mm,96165068US,Horizontal Open (HZO),Remote (RC),-15,46.16,31.65
+Arneg,Mini Malmoe - 2500 mm - F,96165068US,Horizontal Open (HZO),Remote (RC),0,46.16,29.2
+Arneg,Mini Malmoe - 3750 mm,96165072US,Horizontal Open (HZO),Remote (RC),-15,69.42,46.2
+Arneg,Mini Malmoe - 3750 mm - F,96165072US,Horizontal Open (HZO),Remote (RC),0,69.42,42.53
+Arneg,Mini Malmoe - Head,96165067US,Horizontal Open (HZO),Remote (RC),-15,16.22,14.76
+Arneg,Mini Malmoe - Head - F,96165067US,Horizontal Open (HZO),Remote (RC),0,16.22,13.39
+Arneg,Super Bilbao - 1875 mm,96165056US,Horizontal Open (HZO),Remote (RC),-15,38.04,22.25
+Arneg,Super Bilbao - 1875 mm - F,96165056US,Horizontal Open (HZO),Remote (RC),0,38.04,20.28
+Arneg,Super Bilbao - 2500 mm,96165058US,Horizontal Open (HZO),Remote (RC),-15,48.92,28.79
+Arneg,Super Bilbao - 2500 mm - F,96165058US,Horizontal Open (HZO),Remote (RC),0,48.92,26.15
+Arneg,Super Bilbao - 3750 mm,96165062US,Horizontal Open (HZO),Remote (RC),-15,70.69,41.86
+Arneg,Super Bilbao - 3750 mm - F,96165062US,Horizontal Open (HZO),Remote (RC),0,70.69,37.91
+Coldline,KIF-P1510TB,ISLAND-DT60,Horizontal Open (HZO),Self-Contained (SC),0,10.73,10.1
+Coldline,KIF-P2010TB,ISLAND-DT80,Horizontal Open (HZO),Self-Contained (SC),0,14.56,14
+Excellence,SC/SD-117E,VBN-3D (L-ND),Horizontal Open (HZO),Self-Contained (SC),0,2.16,1.41
+Excellence,SC/SD-218E,VBN-4 (L-ND),Horizontal Open (HZO),Self-Contained (SC),0,3.49,2.42
+Hillphoenix,O2MZD12,AAAZ,Semivertical Open (SVO),Remote (RC),0,24.75,58.24
+Hillphoenix,O2MZD4,AAAZ,Semivertical Open (SVO),Remote (RC),0,8.25,23.75
+Hillphoenix,O2MZD6,AAAZ,Semivertical Open (SVO),Remote (RC),0,12.38,32.37
+Hillphoenix,O2MZD8,AAAZ,Semivertical Open (SVO),Remote (RC),0,16.5,40.99
+Hillphoenix,OEWZ,BZAZ,Horizontal Open (HZO),Remote (RC),0,11.47,12.53
+Hillphoenix,OIZ12,LZAZ,Horizontal Open (HZO),Remote (RC),0,39.56,27.21
+Hillphoenix,OIZ4,LZAZ,Horizontal Open (HZO),Remote (RC),0,13.19,13.43
+Hillphoenix,OIZ8,LZAZ,Horizontal Open (HZO),Remote (RC),0,26.38,20.32
+Hillphoenix,OMZD10,AAAZ,Semivertical Open (SVO),Remote (RC),0,23.18,54.95
+Hillphoenix,OMZD12,AAAZ,Semivertical Open (SVO),Remote (RC),0,27.81,64.64
+Hillphoenix,OMZD4,AAAZ,Semivertical Open (SVO),Remote (RC),0,9.27,25.88
+Hillphoenix,OMZD5,AAAZ,Semivertical Open (SVO),Remote (RC),0,11.59,30.73
+Hillphoenix,OMZD6,AAAZ,Semivertical Open (SVO),Remote (RC),0,13.91,35.57
+Hillphoenix,OMZD8,AAAZ,Semivertical Open (SVO),Remote (RC),0,18.54,45.26
+Hillphoenix,ONIZ10,GZAZ,Horizontal Open (HZO),Remote (RC),0,29.38,21.88
+Hillphoenix,ONIZ10,HZAZ,Horizontal Open (HZO),Remote (RC),0,29.38,21.88
+Hillphoenix,ONIZ10,IZAZ,Horizontal Open (HZO),Remote (RC),0,30.82,22.64
+Hillphoenix,ONIZ10,KZAZ,Horizontal Open (HZO),Remote (RC),0,32.27,23.4
+Hillphoenix,ONIZ10,MZAZ,Horizontal Open (HZO),Remote (RC),0,23.13,18.62
+Hillphoenix,ONIZ10,NZAZ,Horizontal Open (HZO),Remote (RC),0,23.13,18.62
+Hillphoenix,ONIZ10,OZAZ,Horizontal Open (HZO),Remote (RC),0,23.13,18.62
+Hillphoenix,ONIZ12,GZAZ,Horizontal Open (HZO),Remote (RC),0,35.25,24.95
+Hillphoenix,ONIZ12,HZAZ,Horizontal Open (HZO),Remote (RC),0,35.25,24.95
+Hillphoenix,ONIZ12,IZAZ,Horizontal Open (HZO),Remote (RC),0,36.7,25.71
+Hillphoenix,ONIZ12,KZAZ,Horizontal Open (HZO),Remote (RC),0,38.14,26.47
+Hillphoenix,ONIZ12,MZAZ,Horizontal Open (HZO),Remote (RC),0,27.75,21.04
+Hillphoenix,ONIZ12,NZAZ,Horizontal Open (HZO),Remote (RC),0,27.75,21.04
+Hillphoenix,ONIZ12,OZAZ,Horizontal Open (HZO),Remote (RC),0,27.75,21.04
+Hillphoenix,ONIZ6,GZAZ,Horizontal Open (HZO),Remote (RC),0,17.63,15.75
+Hillphoenix,ONIZ6,HZAZ,Horizontal Open (HZO),Remote (RC),0,17.63,15.75
+Hillphoenix,ONIZ6,IZAZ,Horizontal Open (HZO),Remote (RC),0,19.07,16.5
+Hillphoenix,ONIZ6,KZAZ,Horizontal Open (HZO),Remote (RC),0,20.52,17.26
+Hillphoenix,ONIZ6,MZAZ,Horizontal Open (HZO),Remote (RC),0,13.88,13.79
+Hillphoenix,ONIZ6,NZAZ,Horizontal Open (HZO),Remote (RC),0,13.88,13.79
+Hillphoenix,ONIZ6,OZAZ,Horizontal Open (HZO),Remote (RC),0,13.88,13.79
+Hillphoenix,ONIZ8,GZAZ,Horizontal Open (HZO),Remote (RC),0,23.5,18.81
+Hillphoenix,ONIZ8,HZAZ,Horizontal Open (HZO),Remote (RC),0,23.5,18.81
+Hillphoenix,ONIZ8,IZAZ,Horizontal Open (HZO),Remote (RC),0,24.95,19.57
+Hillphoenix,ONIZ8,KZAZ,Horizontal Open (HZO),Remote (RC),0,26.39,20.33
+Hillphoenix,ONIZ8,MZAZ,Horizontal Open (HZO),Remote (RC),0,18.5,16.2
+Hillphoenix,ONIZ8,NZAZ,Horizontal Open (HZO),Remote (RC),0,18.5,16.2
+Hillphoenix,ONIZ8,OZAZ,Horizontal Open (HZO),Remote (RC),0,18.5,16.2
+Hillphoenix,ONIZGG12,JZAZ,Horizontal Open (HZO),Remote (RC),0,57.44,36.55
+Hillphoenix,ONIZGG5,JZAZ,Horizontal Open (HZO),Remote (RC),0,26.71,20.49
+Hillphoenix,ONIZGG6,JZAZ,Horizontal Open (HZO),Remote (RC),0,31.1,22.79
+Hillphoenix,ONIZGG8,JZAZ,Horizontal Open (HZO),Remote (RC),0,39.88,27.37
+Hillphoenix,ONIZVA5,RZAB,Horizontal Open (HZO),Self-Contained (SC),0,19.58,42.07
+Hillphoenix,ONIZVA5,SZAB,Horizontal Open (HZO),Self-Contained (SC),0,20.98,44.59
+Hillphoenix,ONIZVA6,RZAB,Horizontal Open (HZO),Self-Contained (SC),0,23.4,48.96
+Hillphoenix,ONIZVA6,SZAB,Horizontal Open (HZO),Self-Contained (SC),0,24.79,51.47
+Hillphoenix,ONZ12,GZAZ,Horizontal Open (HZO),Remote (RC),0,36.25,25.48
+Hillphoenix,ONZ12,HZAZ,Horizontal Open (HZO),Remote (RC),0,36.25,25.48
+Hillphoenix,ONZ12,MZAZ,Horizontal Open (HZO),Remote (RC),0,27.81,21.07
+Hillphoenix,ONZ6,MZAZ,Horizontal Open (HZO),Remote (RC),0,13.91,13.8
+Hillphoenix,ONZ8,GZAZ,Horizontal Open (HZO),Remote (RC),0,24.17,19.16
+Hillphoenix,ONZ8,HZAZ,Horizontal Open (HZO),Remote (RC),0,24.17,19.16
+Hillphoenix,ONZ8,MZAZ,Horizontal Open (HZO),Remote (RC),0,18.54,16.22
+Hillphoenix,OWEZV,LZAZ,Horizontal Open (HZO),Remote (RC),0,14.58,14.15
+Hillphoenix,OWEZV,PZAZ,Horizontal Open (HZO),Remote (RC),0,21.07,17.55
+Hillphoenix,OWEZV,UZAZ,Horizontal Open (HZO),Remote (RC),0,16.88,15.35
+Hillphoenix,OWEZV,YZAZ,Horizontal Open (HZO),Remote (RC),0,23.99,19.07
+Hillphoenix,OWIZV10,LAAZ,Horizontal Open (HZO),Remote (RC),0,49.17,32.23
+Hillphoenix,OWIZV10,QAAZ,Horizontal Open (HZO),Remote (RC),0,59.58,37.67
+Hillphoenix,OWIZV10,RAAZ,Horizontal Open (HZO),Remote (RC),0,60.93,38.37
+Hillphoenix,OWIZV10,SAAZ,Horizontal Open (HZO),Remote (RC),0,62.28,39.08
+Hillphoenix,OWIZV10,VAAZ,Horizontal Open (HZO),Remote (RC),0,52.81,34.13
+Hillphoenix,OWIZV12,LAAZ,Horizontal Open (HZO),Remote (RC),0,59,37.36
+Hillphoenix,OWIZV12,QAAZ,Horizontal Open (HZO),Remote (RC),0,71.5,43.89
+Hillphoenix,OWIZV12,RAAZ,Horizontal Open (HZO),Remote (RC),0,72.85,44.6
+Hillphoenix,OWIZV12,SAAZ,Horizontal Open (HZO),Remote (RC),0,74.19,45.3
+Hillphoenix,OWIZV12,TAAZ,Horizontal Open (HZO),Remote (RC),0,81,48.86
+Hillphoenix,OWIZV4,LAAZ,Horizontal Open (HZO),Remote (RC),0,19.67,16.81
+Hillphoenix,OWIZV4,QAAZ,Horizontal Open (HZO),Remote (RC),0,23.83,18.99
+Hillphoenix,OWIZV4,RAAZ,Horizontal Open (HZO),Remote (RC),0,25.18,19.69
+Hillphoenix,OWIZV4,SAAZ,Horizontal Open (HZO),Remote (RC),0,26.53,20.4
+Hillphoenix,OWIZV4,VAAZ,Horizontal Open (HZO),Remote (RC),0,21.13,17.57
+Hillphoenix,OWIZV4,WAAZ,Horizontal Open (HZO),Remote (RC),0,21.58,17.81
+Hillphoenix,OWIZV4,XAAZ,Horizontal Open (HZO),Remote (RC),0,22.04,18.05
+Hillphoenix,OWIZV6,LAAZ,Horizontal Open (HZO),Remote (RC),0,29.5,21.95
+Hillphoenix,OWIZV6,QAAZ,Horizontal Open (HZO),Remote (RC),0,35.75,25.22
+Hillphoenix,OWIZV6,RAAZ,Horizontal Open (HZO),Remote (RC),0,37.1,25.92
+Hillphoenix,OWIZV6,SAAZ,Horizontal Open (HZO),Remote (RC),0,38.44,26.62
+Hillphoenix,OWIZV6,VAAZ,Horizontal Open (HZO),Remote (RC),0,31.69,23.09
+Hillphoenix,OWIZV6,WAAZ,Horizontal Open (HZO),Remote (RC),0,32.15,23.33
+Hillphoenix,OWIZV6,XAAZ,Horizontal Open (HZO),Remote (RC),0,32.6,23.57
+Hillphoenix,OWIZV8,LAAZ,Horizontal Open (HZO),Remote (RC),0,39.33,27.09
+Hillphoenix,OWIZV8,QAAZ,Horizontal Open (HZO),Remote (RC),0,47.67,31.44
+Hillphoenix,OWIZV8,RAAZ,Horizontal Open (HZO),Remote (RC),0,49.01,32.15
+Hillphoenix,OWIZV8,SAAZ,Horizontal Open (HZO),Remote (RC),0,50.36,32.85
+Hillphoenix,OWIZV8,TAAZ,Horizontal Open (HZO),Remote (RC),0,54,34.75
+Hillphoenix,OWIZV8,VAAZ,Horizontal Open (HZO),Remote (RC),0,41.83,28.39
+Hillphoenix,OWIZV8,WAAZ,Horizontal Open (HZO),Remote (RC),0,42.29,28.63
+Hillphoenix,OWZGG10,DZAZ,Horizontal Open (HZO),Remote (RC),0,41.04,27.98
+Hillphoenix,OWZGG10,EZAZ,Horizontal Open (HZO),Remote (RC),0,41.7,28.53
+Hillphoenix,OWZGG10,FZAZ,Horizontal Open (HZO),Remote (RC),0,42.36,29.27
+Hillphoenix,OWZGG12,DZAZ,Horizontal Open (HZO),Remote (RC),0,49.25,32.66
+Hillphoenix,OWZGG12,EZAZ,Horizontal Open (HZO),Remote (RC),0,49.91,33.4
+Hillphoenix,OWZGG12,FZAZ,Horizontal Open (HZO),Remote (RC),0,50.57,34.14
+Hillphoenix,OWZGG6,DZAZ,Horizontal Open (HZO),Remote (RC),0,24.63,19.4
+Hillphoenix,OWZGG6,EZAZ,Horizontal Open (HZO),Remote (RC),0,25.28,19.75
+Hillphoenix,OWZGG6,FZAZ,Horizontal Open (HZO),Remote (RC),0,25.94,20.09
+Hillphoenix,OWZGG8,DZAZ,Horizontal Open (HZO),Remote (RC),0,32.83,23.69
+Hillphoenix,OWZGG8,EZAZ,Horizontal Open (HZO),Remote (RC),0,33.49,24.04
+Hillphoenix,OWZGG8,FZAZ,Horizontal Open (HZO),Remote (RC),0,34.15,24.38
+Hillphoenix,OWZGGQA12,DZAD,Horizontal Open (HZO),Self-Contained (SC),0,49.25,95.62
+Hillphoenix,OWZGGQA12,EZAD,Horizontal Open (HZO),Self-Contained (SC),0,49.91,96.81
+Hillphoenix,OWZGGQA12,FZAD,Horizontal Open (HZO),Self-Contained (SC),0,50.57,98
+Hussmann Corporation,F-12,F-12,Horizontal Open (HZO),Remote (RC),0,31.3,24.09
+Hussmann Corporation,F-12G,F-12G,Horizontal Open (HZO),Remote (RC),0,36.3,26.84
+Hussmann Corporation,F-6G,F-6G,Horizontal Open (HZO),Remote (RC),0,18.1,14.11
+Hussmann Corporation,F-8,F-8,Horizontal Open (HZO),Remote (RC),0,20.8,16
+Hussmann Corporation,F-8G,F-8G,Horizontal Open (HZO),Remote (RC),0,24.2,18.29
+Hussmann Corporation,F6-12,F6-12,Vertical Open (VOP),Remote (RC),0,44.9,105.63
+Hussmann Corporation,F6-12L,F6-12L,Vertical Open (VOP),Remote (RC),0,48.7,113.99
+Hussmann Corporation,F6-4,F6-4,Vertical Open (VOP),Remote (RC),0,15,39.85
+Hussmann Corporation,F6-4L,F6-4L,Vertical Open (VOP),Remote (RC),0,16.2,42.49
+Hussmann Corporation,F6-6,F6-6,Vertical Open (VOP),Remote (RC),0,22.5,56.35
+Hussmann Corporation,F6-6L,F6-6L,Vertical Open (VOP),Remote (RC),0,24.4,60.53
+Hussmann Corporation,F6-8,F6-8,Vertical Open (VOP),Remote (RC),0,29.9,72.63
+Hussmann Corporation,F6-8L,F6-8L,Vertical Open (VOP),Remote (RC),0,32.5,78.35
+Hussmann Corporation,FI-12,FI-12,Horizontal Open (HZO),Remote (RC),0,45.8,29.68
+Hussmann Corporation,FI-12G,FI-12G,Horizontal Open (HZO),Remote (RC),0,55,35.54
+Hussmann Corporation,FI-8,FI-8,Horizontal Open (HZO),Remote (RC),0,30.5,19.86
+Hussmann Corporation,FI-8G,FI-8G,Horizontal Open (HZO),Remote (RC),0,36.7,23.3
+Hussmann Corporation,FN-10G,FN-10G,Horizontal Open (HZO),Remote (RC),0,33.4,25.24
+Hussmann Corporation,FN-12,FN-12,Horizontal Open (HZO),Remote (RC),0,31.2,24.03
+Hussmann Corporation,FN-12G,FN-12G,Horizontal Open (HZO),Remote (RC),0,40.1,28.93
+Hussmann Corporation,FN-4,FN-4,Horizontal Open (HZO),Remote (RC),0,10.4,8.42
+Hussmann Corporation,FN-4G,FN-4G,Horizontal Open (HZO),Remote (RC),0,13.4,10.82
+Hussmann Corporation,FN-6,FN-6,Horizontal Open (HZO),Remote (RC),0,15.6,12.45
+Hussmann Corporation,FN-6G,FN-6G,Horizontal Open (HZO),Remote (RC),0,26.8,15.99
+Hussmann Corporation,FN-8,FN-8,Horizontal Open (HZO),Remote (RC),0,20.8,16.43
+Hussmann Corporation,FN-8G,FN-8G,Horizontal Open (HZO),Remote (RC),0,26.8,21.11
+Hussmann Corporation,FNGSC4A,FNGSC4A,Horizontal Open (HZO),Self-Contained (SC),0,11.1,17.22
+Hussmann Corporation,FNGSC6A,FNGSC6A,Horizontal Open (HZO),Self-Contained (SC),0,16.7,30.81
+Hussmann Corporation,FNGSC8A,FNGSC8A,Horizontal Open (HZO),Self-Contained (SC),0,22.3,30.66
+Hussmann Corporation,FW-12,FW-12,Horizontal Open (HZO),Remote (RC),0,59.2,37.18
+Hussmann Corporation,FW-12G,FW-12G,Horizontal Open (HZO),Remote (RC),0,71.8,44.05
+Hussmann Corporation,FW-12GH,FW-12GH,Horizontal Open (HZO),Remote (RC),0,83.7,51.31
+Hussmann Corporation,FW-4,FW-4,Horizontal Open (HZO),Remote (RC),0,19.7,12.99
+Hussmann Corporation,FW-4G,FW-4G,Horizontal Open (HZO),Remote (RC),0,23.9,15.31
+Hussmann Corporation,FW-4GH,FW-4GH,Horizontal Open (HZO),Remote (RC),0,27.9,9.19
+Hussmann Corporation,FW-6,FW-6,Horizontal Open (HZO),Remote (RC),0,29.6,19.14
+Hussmann Corporation,FW-6G,FW-6G,Horizontal Open (HZO),Remote (RC),0,35.9,22.62
+Hussmann Corporation,FW-8,FW-8,Horizontal Open (HZO),Remote (RC),0,39.4,25.2
+Hussmann Corporation,FW-8G,FW-8G,Horizontal Open (HZO),Remote (RC),0,47.9,29.79
+Hussmann Corporation,FW-8GH,FW-8GH,Horizontal Open (HZO),Remote (RC),0,55.8,36.09
+Hussmann Corporation,FW-E,FW-E,Horizontal Open (HZO),Remote (RC),0,15.9,13.26
+Hussmann Corporation,FW-EG,FW-EG,Horizontal Open (HZO),Remote (RC),0,20.5,15.58
+Hussmann Corporation,FWEGH,FWEGH,Horizontal Open (HZO),Remote (RC),0,26.1,17.79
+Hussmann Corporation,IM1SL12-L,IM1SL12-L,Semivertical Open (SVO),Remote (RC),0,31.2,36.77
+Hussmann Corporation,IM1SL4-L,IM1SL4-L,Semivertical Open (SVO),Remote (RC),0,10.4,12.26
+Hussmann Corporation,IM1SL6-L,IM1SL6-L,Semivertical Open (SVO),Remote (RC),0,15.6,18.49
+Hussmann Corporation,IM1SL8-L,IM1SL8-L,Semivertical Open (SVO),Remote (RC),0,20.8,24.51
+Hussmann Corporation,ISFGG-10D/G,ISFGG-10D/G,Horizontal Open (HZO),Self-Contained (SC),0,35.4,68.65
+Hussmann Corporation,ISFGG-5D/G,ISFGG-5D/G,Horizontal Open (HZO),Self-Contained (SC),0,18.6,34.78
+Hussmann Corporation,M1XL12GE,M1XL12GE,Semivertical Open (SVO),Remote (RC),8,30.9,74.83
+Hussmann Corporation,M1XL4GE,M1XL4GE,Semivertical Open (SVO),Remote (RC),8,10.3,29.51
+Hussmann Corporation,M1XL6GE,M1XL6GE,Semivertical Open (SVO),Remote (RC),8,15.5,40.95
+Hussmann Corporation,M1XL8GE,M1XL8GE,Semivertical Open (SVO),Remote (RC),8,20.6,52.17
+Hussmann Corporation,M1XLD8GE,M1XLD8GE,Semivertical Open (SVO),Remote (RC),8,20.2,51.29
+Hussmann Corporation,SFG-5-R,SFG-5-R,Horizontal Open (HZO),Remote (RC),0,19.5,12.74
+Hussmann Corporation,SFNG-12-R,SFNG-12-R,Horizontal Open (HZO),Remote (RC),0,40.7,28.9
+Hussmann Corporation,SFNG-8-E-R,SFNG-8-E-R,Horizontal Open (HZO),Remote (RC),0,27.1,21.01
+Hussmann Corporation,SM-110,SM-110,Horizontal Open (HZO),Self-Contained (SC),0,6.8,7.21
+Hussmann Corporation,SM-115,SM-115,Horizontal Open (HZO),Self-Contained (SC),0,5.4,7.73
+JBG-2,WNEV271895-C222-31-0,WNEV271895-C222-31-0,Horizontal Open (HZO),Remote (RC),0,23.52,14.53
+JBG-2,WNEV282500-C222-12-0,WNEV282500-C222-12-0,Horizontal Open (HZO),Remote (RC),0,62.78,35.63
+JBG-2,WNEV283750-C222-12-0,WNEV283750-C222-12-0,Horizontal Open (HZO),Remote (RC),0,89.88,52.54
+Kysor Warren,QIL-06UN(L),QIL-06UN(L),Horizontal Open (HZO),Remote (RC),0,14.3,12.64
+Kysor Warren,QIL-08UN(L),QIL-08UN(L),Horizontal Open (HZO),Remote (RC),0,19.1,15.36
+Kysor Warren,QIL-12UN(L),QIL-12UN(L),Horizontal Open (HZO),Remote (RC),0,28.6,20.73
+Kysor Warren,QIL1-06UN(L),QIL1-06UN(L),Horizontal Open (HZO),Remote (RC),0,14.3,12.64
+Kysor Warren,QIL1-08UN(L),QIL1-08UN(L),Horizontal Open (HZO),Remote (RC),0,19.1,15.36
+Kysor Warren,QIL1-12UN(L),QIL1-12UN(L),Horizontal Open (HZO),Remote (RC),0,28.6,20.73
+Kysor Warren,QILG-06UN(L),QILG-06UN(L),Horizontal Open (HZO),Remote (RC),0,14.3,12.64
+Kysor Warren,QILG-08UN(L),QILG-08UN(L),Horizontal Open (HZO),Remote (RC),0,19.1,15.36
+Kysor Warren,QILG-12UN(L),QILG-12UN(L),Horizontal Open (HZO),Remote (RC),0,28.6,20.73
+Kysor Warren,QILG1-06UN(L),QILG1-06UN(L),Horizontal Open (HZO),Remote (RC),0,14.3,12.64
+Kysor Warren,QILG1-08UN(L),QILG1-08UN(L),Horizontal Open (HZO),Remote (RC),0,19.1,15.36
+Kysor Warren,QILG1-12UN(L),QILG1-12UN(L),Horizontal Open (HZO),Remote (RC),0,28.6,20.73
+Kysor Warren,QLG-04UN(L)(1),QLG-04UN(L)(1),Horizontal Open (HZO),Remote (RC),0,11.6,11.11
+Kysor Warren,QLG-04UN(L)(2),QLG-04UN(L)(2),Horizontal Open (HZO),Remote (RC),0,10.7,10.6
+Kysor Warren,QLG-06UN(L)(1),QLG-06UN(L)(1),Horizontal Open (HZO),Remote (RC),0,17.3,14.34
+Kysor Warren,QLG-06UN(L)(2),QLG-06UN(L)(2),Horizontal Open (HZO),Remote (RC),0,16,13.6
+Kysor Warren,QLG-08UN(L),QLG-08UN(L),Horizontal Open (HZO),Remote (RC),0,19.1,15.36
+Kysor Warren,QLG-12UN(L),QLG-12UN(L),Horizontal Open (HZO),Remote (RC),0,28.6,20.73
+Kysor Warren,QLG1-08UN(L),QLG1-08UN(L),Horizontal Open (HZO),Remote (RC),0,19.1,15.36
+Kysor Warren,QLG1-12UN(L),QLG1-12UN(L),Horizontal Open (HZO),Remote (RC),0,28.6,20.73
+Kysor Warren,QWLM1GD-04UN(L)(1),QWLM1GD-04UN(L)(1),Horizontal Open (HZO),Remote (RC),0,16.8,14.05
+Kysor Warren,QWLM1GD-04UN(L)(2),QWLM1GD-04UN(L)(2),Horizontal Open (HZO),Remote (RC),0,16.44,13.85
+Kysor Warren,QWLM1GD-06UN(L)(1),QWLM1GD-06UN(L)(1),Horizontal Open (HZO),Remote (RC),0,25.2,18.81
+Kysor Warren,QWLM1GD-06UN(L)(2),QWLM1GD-06UN(L)(2),Horizontal Open (HZO),Remote (RC),0,24.68,18.51
+Kysor Warren,QWLM1GD-08UN(L)(1),QWLM1GD-08UN(L)(1),Horizontal Open (HZO),Remote (RC),0,33.6,23.57
+Kysor Warren,QWLM1GD-08UN(L)(2),QWLM1GD-08UN(L)(2),Horizontal Open (HZO),Remote (RC),0,32.92,23.18
+Kysor Warren,QWLM1GD-12UN(L)(1),QWLM1GD-12UN(L)(1),Horizontal Open (HZO),Remote (RC),0,50.4,33.08
+Kysor Warren,QWLM1GD-12UN(L)(2),QWLM1GD-12UN(L)(2),Horizontal Open (HZO),Remote (RC),0,49.36,32.49
+Kysor Warren,QWST-06UN(L),QWST-06UN(L),Horizontal Open (HZO),Remote (RC),0,28.6,20.71
+Kysor Warren,QWST-08UN(L),QWST-08UN(L),Horizontal Open (HZO),Remote (RC),0,38.1,26.09
+Kysor Warren,QWST-12UN(L),QWST-12UN(L),Horizontal Open (HZO),Remote (RC),0,57.1,36.87
+Kysor Warren,QWST1-06UN(L),QWST1-06UN(L),Horizontal Open (HZO),Remote (RC),0,28.6,20.71
+Kysor Warren,QWST1-08UN(L),QWST1-08UN(L),Horizontal Open (HZO),Remote (RC),0,38.1,26.09
+Kysor Warren,QWST1-12UN(L),QWST1-12UN(L),Horizontal Open (HZO),Remote (RC),0,57.1,36.87
+Kysor Warren,QWST3-08UN(L),QWST3-08UN(L),Horizontal Open (HZO),Remote (RC),0,38.1,26.09
+Kysor Warren,QWST3-12UN(L),QWST3-12UN(L),Horizontal Open (HZO),Remote (RC),0,57.1,36.87
+Kysor Warren,QWSTE-04UN(L),QWSTE-04UN(L),Horizontal Open (HZO),Remote (RC),0,16.1,13.65
+Kysor Warren,QWSTE-08UN(L),QWSTE-08UN(L),Horizontal Open (HZO),Remote (RC),0,35.1,24.42
+Kysor Warren,QWSTE-12UN(L),QWSTE-12UN(L),Horizontal Open (HZO),Remote (RC),0,54.1,35.19
+Kysor Warren,QWSTE-3.5UN(L),QWSTE-3.5UN(L),Horizontal Open (HZO),Remote (RC),0,15.9,13.53
+Kysor Warren,QWSTG-06UN(L)(1),QWSTG-06UN(L)(1),Horizontal Open (HZO),Remote (RC),0,34.8,24.25
+Kysor Warren,QWSTG-06UN(L)(2),QWSTG-06UN(L)(2),Horizontal Open (HZO),Remote (RC),0,36.8,25.39
+Kysor Warren,QWSTG-08UN(L)(1),QWSTG-08UN(L)(1),Horizontal Open (HZO),Remote (RC),0,46.4,30.83
+Kysor Warren,QWSTG-08UN(L)(2),QWSTG-08UN(L)(2),Horizontal Open (HZO),Remote (RC),0,49.1,32.35
+Kysor Warren,QWSTG-12UN(L)(1),QWSTG-12UN(L)(1),Horizontal Open (HZO),Remote (RC),0,69.6,43.96
+Kysor Warren,QWSTG-12UN(L)(2),QWSTG-12UN(L)(2),Horizontal Open (HZO),Remote (RC),0,73.6,46.23
+Kysor Warren,QWSTGE-04UN(L)(1),QWSTGE-04UN(L)(1),Horizontal Open (HZO),Remote (RC),0,21.9,16.93
+Kysor Warren,QWSTGE-04UN(L)(2),QWSTGE-04UN(L)(2),Horizontal Open (HZO),Remote (RC),0,24,18.12
+Kysor Warren,QWSTGE-08UN(L)(1),QWSTGE-08UN(L)(1),Horizontal Open (HZO),Remote (RC),0,45.2,30.13
+Kysor Warren,QWSTGE-08UN(L)(2),QWSTGE-08UN(L)(2),Horizontal Open (HZO),Remote (RC),0,48.5,32.02
+Kysor Warren,QWSTGE-12UN(L)(1),QWSTGE-12UN(L)(1),Horizontal Open (HZO),Remote (RC),0,68.3,43.22
+Kysor Warren,QWSTGE-12UN(L)(2),QWSTGE-12UN(L)(2),Horizontal Open (HZO),Remote (RC),0,72.5,45.6
+Structural Concepts,G12F SC,G12F SC,Horizontal Open (HZO),Self-Contained (SC),4,10,25.52
+Structural Concepts,MI44RF LOW SC,MI44RF LOW SC,Horizontal Open (HZO),Self-Contained (SC),0,22.8,31.3
+Structural Concepts,MI46RF LOW SC,MI46RF LOW SC,Horizontal Open (HZO),Self-Contained (SC),0,30.2,39.27
+Structural Concepts,MI48RF LOW SC,MI48RF LOW SC,Horizontal Open (HZO),Self-Contained (SC),0,38.6,48.3
