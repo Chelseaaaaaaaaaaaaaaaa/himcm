@@ -1,0 +1,25 @@
+venue_id,parameter,change_pct,feasible,selected_policy_id,fixed_service_change_pct,optimized_service_change_pct,optimized_cost_change_pct
+abu_dhabi_amphitheatre,Evaporative effectiveness,-20.0,True,P011,0.0,0.0,0.0
+abu_dhabi_amphitheatre,Evaporative effectiveness,20.0,True,P011,0.0,0.0,0.0
+abu_dhabi_amphitheatre,Visitor arrivals,-20.0,True,P011,-19.867322089673113,-19.867322089673113,0.0
+abu_dhabi_amphitheatre,Visitor arrivals,20.0,True,P011,19.801321506374126,19.801321506374126,0.0
+abu_dhabi_amphitheatre,Ventilation exchange,-20.0,True,P011,-0.20871487886223727,-0.20871487886223727,0.0
+abu_dhabi_amphitheatre,Ventilation exchange,20.0,True,P011,0.14025659784531186,0.14025659784531186,0.0
+abu_dhabi_amphitheatre,Electricity tariff,-20.0,True,P011,0.0,0.0,-1.4911384376871784
+abu_dhabi_amphitheatre,Electricity tariff,20.0,True,P011,0.0,0.0,1.4911384376872006
+abu_dhabi_amphitheatre,Equipment capital,-20.0,True,P011,0.0,0.0,-18.508861562312806
+abu_dhabi_amphitheatre,Equipment capital,20.0,True,P011,0.0,0.0,18.508861562312816
+abu_dhabi_amphitheatre,Budget,-20.0,True,P011,0.0,0.0,0.0
+abu_dhabi_amphitheatre,Budget,20.0,True,P011,0.0,0.0,0.0
+miami_station,Evaporative effectiveness,-20.0,True,P011,0.0,0.0,0.0
+miami_station,Evaporative effectiveness,20.0,True,P011,0.0,0.0,0.0
+miami_station,Visitor arrivals,-20.0,True,P011,-19.79009637720156,-19.79009637720156,0.0
+miami_station,Visitor arrivals,20.0,True,P011,19.612789625474882,19.612789625474882,0.0
+miami_station,Ventilation exchange,-20.0,True,P011,-0.3532298767420339,-0.3532298767420339,0.0
+miami_station,Ventilation exchange,20.0,True,P011,0.20629208176936586,0.20629208176936586,0.0
+miami_station,Electricity tariff,-20.0,True,P011,0.0,0.0,-3.882592820901898
+miami_station,Electricity tariff,20.0,True,P011,0.0,0.0,3.8825928209018867
+miami_station,Equipment capital,-20.0,True,P011,0.0,0.0,-16.117407179098098
+miami_station,Equipment capital,20.0,True,P011,0.0,0.0,16.11740717909811
+miami_station,Budget,-20.0,True,P011,0.0,0.0,0.0
+miami_station,Budget,20.0,True,P011,0.0,0.0,0.0
