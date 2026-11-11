@@ -16,6 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import psychrolib
 
 if __package__:
     from .q3 import evaporative_supply, humidity_ratio, rh_from_t_w, set_values
@@ -35,6 +36,9 @@ Q2A_T_C = np.array([32.0, 33.0, 34.0])
 Q2A_PEOPLE = np.array([20.0, 25.0, 15.0])
 Q2A_DURATION_H = np.array([0.25, 0.50, 0.25])
 Q2A_RH_LEVELS = (35.0, 55.0, 75.0)
+Q2A_QUEUE_PROFILES = {"deviated": 0.5, "uniform": 1.0, "concentrated": 2.0}
+Q2A_RING_AREAS_M2 = np.array([12.0, 12.0, 6.0])
+Q2A_DIAGNOSTIC_DROP_C = 0.5
 Q2A_SYSTEMS = {
     "Off": {"power_kw": 0.0, "footprint_m2": 0.0, "speed_m_s": BASE_SPEED_M_S, "cap_c": 0.0},
     "A": {"power_kw": 0.25, "footprint_m2": 12.0, "speed_m_s": 1.2, "cap_c": 0.0},
@@ -59,6 +63,7 @@ Q2B_AIR_DENSITY_KG_M3 = 1.2
 Q2B_CP_J_KG_K = 1006.0
 Q2B_SENSIBLE_W_PERSON = 75.0
 Q2B_FAN_COVERAGE_CENTRAL = 12.0 / 60.0
+Q2B_DIAGNOSTIC_DROP_C = 0.5
 Q2B_STEP_S = (10.0, 5.0, 2.5)
 Q2B_DEVICES = {
     "Off": {"power_kw": 0.0, "supply_kg_s": 0.0, "cap_c": 0.0},
@@ -93,8 +98,39 @@ def _ratio(numerator, denominator):
     return float(numerator / denominator) if denominator > 0 else math.nan
 
 
-def _run_q2a():
+def _q2a_queue_coverage(inner_density_weight: float):
+    """Return occupant shares and device beneficiary fractions for 12/24/30 m² rings."""
+    density_weights = np.array([inner_density_weight, 1.0, 1.0])
+    ring_population_share = Q2A_RING_AREAS_M2 * density_weights
+    ring_population_share /= ring_population_share.sum()
+    if not np.isclose(ring_population_share.sum(), 1.0):
+        raise AssertionError("Q2a queue-position weights must conserve total occupants.")
+
+    beneficiary_fraction = {}
+    effective_area = {}
+    for name, config in Q2A_SYSTEMS.items():
+        area = min(max(float(config["footprint_m2"]), 0.0), Q2A_AREA_M2)
+        ring_covered_area = np.minimum(
+            Q2A_RING_AREAS_M2,
+            np.maximum(area - np.r_[0.0, np.cumsum(Q2A_RING_AREAS_M2)[:-1]], 0.0),
+        )
+        beneficiary_fraction[name] = float(
+            np.dot(ring_covered_area, density_weights) /
+            np.dot(Q2A_RING_AREAS_M2, density_weights)
+        )
+        effective_area[name] = area
+    return ring_population_share, beneficiary_fraction, effective_area
+
+
+def _run_q2a(position_scenario: str = "uniform"):
     rows = []
+    if position_scenario not in Q2A_QUEUE_PROFILES:
+        raise ValueError(f"Unknown Q2a queue-position scenario: {position_scenario}")
+    inner_density_weight = Q2A_QUEUE_PROFILES[position_scenario]
+    ring_population_share, beneficiary_fractions, effective_areas = _q2a_queue_coverage(inner_density_weight)
+    period_zone_people = Q2A_PEOPLE[:, None] * ring_population_share[None, :]
+    if not np.allclose(period_zone_people.sum(axis=1), Q2A_PEOPLE, rtol=0.0, atol=1e-12):
+        raise AssertionError("Q2a queue-position scenarios must conserve occupants in every period.")
     temperature = Q2A_T_C.copy()
     duration = Q2A_DURATION_H.copy()
     people = Q2A_PEOPLE.copy()
@@ -110,17 +146,24 @@ def _run_q2a():
         validity = [base_ok]
 
         for name, config in Q2A_SYSTEMS.items():
-            coverage = min(1.0, config["footprint_m2"] / Q2A_AREA_M2)
+            coverage = beneficiary_fractions[name]
             t_device, rh_device = temperature.copy(), rh0.copy()
+            wet_bulb = np.full(temperature.shape, np.nan)
+            supply_temperature = np.full(temperature.shape, np.nan)
             speed = np.full(temperature.shape, BASE_SPEED_M_S)
             if name == "A":
                 speed[:] = config["speed_m_s"]
             elif name in ("B", "C"):
+                wet_bulb = np.array([
+                    psychrolib.GetTWetBulbFromRelHum(t, rh / 100.0, PRESSURE_PA)
+                    for t, rh in zip(temperature, rh0)
+                ])
                 supply = np.array([
                     evaporative_supply(t, rh, PRESSURE_PA, config["cap_c"], EVAP_EFFECTIVENESS)
                     for t, rh in zip(temperature, rh0)
                 ])
                 t_device = supply[:, 0]
+                supply_temperature = t_device.copy()
                 rh_device = rh_from_t_w(t_device, supply[:, 1], PRESSURE_PA)
                 speed[:] = config["speed_m_s"]
 
@@ -132,7 +175,10 @@ def _run_q2a():
             residual += (1.0 - coverage) * np.maximum(base_set - TARGET_SET_C, 0.0)
             device_runs[name] = {
                 "coverage": coverage,
+                "effective_footprint_m2": effective_areas[name],
                 "set": device_set,
+                "wet_bulb": wet_bulb,
+                "supply_temperature": supply_temperature,
                 "valid": effective_ok,
                 "actual_drop": actual_drop,
                 "credited": credited,
@@ -172,21 +218,58 @@ def _run_q2a():
                 float(np.sum(people[valid_mask] * duration[valid_mask] * coverage * run["mean_change"][valid_mask])),
                 covered_person_h,
             )
+            positive_beneficiary_ph = float(np.sum(
+                people[valid_mask] * duration[valid_mask] * coverage *
+                (run["credited"][valid_mask] > 0.0)
+            ))
+            diagnostic_beneficiary_ph = float(np.sum(
+                people[valid_mask] * duration[valid_mask] * coverage *
+                (run["credited"][valid_mask] >= Q2A_DIAGNOSTIC_DROP_C)
+            ))
             power = float(config["power_kw"])
             energy = power * shared_hours
             rows.append({
                 "relative_humidity_pct": rh_level,
+                "position_scenario": position_scenario,
+                "inner_density_weight": inner_density_weight,
                 "system": name,
                 "matched_periods": int(shared_valid.sum()),
                 "matched_hours": shared_hours,
                 "matched_passenger_h": shared_person_h,
                 "full_schedule_passenger_h": total_person_h,
                 "coverage_fraction": coverage,
+                "nominal_footprint_m2": float(config["footprint_m2"]),
+                "effective_footprint_m2": run["effective_footprint_m2"],
                 "coverage_passenger_h": covered_person_h,
+                "footprint_passenger_h": covered_person_h,
+                "effective_beneficiary_person_h": positive_beneficiary_ph,
+                "diagnostic_beneficiary_person_h": diagnostic_beneficiary_ph,
+                "benefit_diagnostic_threshold_C": Q2A_DIAGNOSTIC_DROP_C,
+                "effective_beneficiary_fraction_of_footprint": _ratio(positive_beneficiary_ph, covered_person_h),
+                "uncovered_passenger_h": max(shared_person_h - covered_person_h, 0.0),
+                "full_schedule_covered_passenger_h": total_person_h * coverage,
+                "full_schedule_uncovered_passenger_h": total_person_h * (1.0 - coverage),
                 "G_actual_person_C_h": raw_g,
                 "G_person_C_h": credited_g,
                 "comparison_energy_kWh": energy,
                 "full_schedule_energy_kWh": power * float(duration.sum()),
+                "mean_wet_bulb_temperature_C": (
+                    _ratio(float(np.sum(run["wet_bulb"] * duration)), float(duration.sum()))
+                    if name in ("B", "C") else math.nan
+                ),
+                "mean_supply_temperature_C": (
+                    _ratio(float(np.sum(run["supply_temperature"] * duration)), float(duration.sum()))
+                    if name in ("B", "C") else math.nan
+                ),
+                "max_supply_temperature_drop_C": (
+                    float(np.max(temperature - run["supply_temperature"]))
+                    if name in ("B", "C") else math.nan
+                ),
+                "device_temperature_drop_cap_C": float(config["cap_c"]),
+                "wet_bulb_limit_pass": (
+                    bool(np.all(run["supply_temperature"] >= run["wet_bulb"] - 1e-8))
+                    if name in ("B", "C") else None
+                ),
                 "efficiency_person_C_h_per_kWh": _ratio(credited_g, energy),
                 "mean_raw_SET_change_covered_C": mean_change,
                 "residual_deficit_person_C_h": residual,
@@ -194,9 +277,22 @@ def _run_q2a():
                 "shared_unknown_person_h": shared_unknown,
                 "unknown_periods": int((~run["valid"]).sum()),
                 "set_unknown_flag": bool(unknown_person_h > 1e-12),
+                "water_use_L": math.nan if name in ("B", "C") else 0.0,
+                "water_data_status": (
+                    "unknown; evaporation-water rate not supplied" if name in ("B", "C")
+                    else "not applicable; no evaporative water use modeled"
+                ),
+                "field_measurement_status": "unknown; illustrative scenario only",
             })
 
     return pd.DataFrame(rows)
+
+
+def _q2a_queue_sensitivity():
+    return pd.concat(
+        [_run_q2a(profile) for profile in Q2A_QUEUE_PROFILES],
+        ignore_index=True,
+    )
 
 
 def _device_schedule_on(device: str, period_index: int) -> bool:
@@ -267,6 +363,8 @@ def _steady_state(period_index: int, device: str, *, zoned: bool):
 
 def _steady_bundle(*, zoned: bool):
     states = {device: [] for device in Q2B_DEVICES}
+    air_temperature = {device: [] for device in Q2B_DEVICES}
+    relative_humidity = {device: [] for device in Q2B_DEVICES}
     validity = {device: [] for device in Q2B_DEVICES}
     raw_drop = {device: [] for device in Q2B_DEVICES}
     credited_drop = {device: [] for device in Q2B_DEVICES}
@@ -305,6 +403,8 @@ def _steady_bundle(*, zoned: bool):
             resid = cover * np.maximum(set_device - TARGET_SET_C, 0.0)
             resid += (1.0 - cover) * np.maximum(set0 - TARGET_SET_C, 0.0)
             states[device].append(set_device)
+            air_temperature[device].append(np.asarray(t_device, dtype=float).copy())
+            relative_humidity[device].append(np.asarray(rh_device, dtype=float).copy())
             validity[device].append(base_ok & valid)
             raw_drop[device].append(actual)
             credited_drop[device].append(credited)
@@ -367,6 +467,8 @@ def _steady_bundle(*, zoned: bool):
         "base_valid": base_valid,
         "common_valid": common_valid,
         "states": states,
+        "air_temperature": air_temperature,
+        "relative_humidity": relative_humidity,
         "validity": validity,
         "people": people,
         "coverage": covered,
@@ -712,6 +814,168 @@ def _dynamic_zone_rows(bundle):
     return pd.DataFrame(rows)
 
 
+def _q2b_decision_comparison(summary, whole_details, zoned_details, dynamic_bundle):
+    """Compare spatial hotspots, 0.5°C diagnostic timing and resources on one 60-minute window."""
+    dynamic_summary = _dynamic_summary(dynamic_bundle).set_index("device")
+    summary_by_model = {name: group.set_index("device") for name, group in summary.groupby("model")}
+    all_summary = pd.concat([
+        summary.loc[summary["model"].ne("zoned_dynamic_euler")],
+        dynamic_summary.reset_index(),
+    ], ignore_index=True)
+    total_window_person_h = float(all_summary["total_scheduled_passenger_h"].max())
+    matched_values = all_summary["matched_passenger_h"].to_numpy(dtype=float)
+    full_shared_window = bool(
+        np.allclose(matched_values, total_window_person_h, rtol=0.0, atol=1e-10)
+        and np.allclose(all_summary["unknown_person_h"].to_numpy(dtype=float), 0.0, rtol=0.0, atol=1e-10)
+        and np.allclose(all_summary["shared_unknown_person_h"].to_numpy(dtype=float), 0.0, rtol=0.0, atol=1e-10)
+    )
+    support_basis = (
+        f"full shared 15/30/15-min window; {total_window_person_h:.6g} passenger-hours; all model/device SET valid"
+        if full_shared_window else
+        "model-specific valid passenger-hour windows; unknown exposure prevents direct service comparison"
+    )
+    shared_matched_person_h = float(np.min(matched_values)) if len(matched_values) else math.nan
+    records = []
+    on_period = 1
+    on_start_min = float(Q2B_DURATION_H[:on_period].sum() * 60.0)
+    on_end_min = float(Q2B_DURATION_H[:on_period + 1].sum() * 60.0)
+    window_min = float(Q2B_DURATION_H.sum() * 60.0)
+
+    def hotspot(values, valid, *, time_min=None, average_only=False):
+        values, valid = np.asarray(values, dtype=float), np.asarray(valid, dtype=bool)
+        if not valid.any():
+            return "unknown", math.nan, math.nan
+        if average_only:
+            return "Whole station average", float(np.max(values[valid])), math.nan
+        if values.ndim == 1:
+            idx = int(np.flatnonzero(valid)[np.argmax(values[valid])])
+            return Q2B_ZONE_NAMES[idx], float(values[idx]), math.nan
+        masked = np.where(valid, values, -np.inf)
+        flat = int(np.argmax(masked))
+        i, k = np.unravel_index(flat, values.shape)
+        return Q2B_ZONE_NAMES[k], float(values[i, k]), float(time_min[i]) if time_min is not None else math.nan
+
+    def first_steady_hit(details, device):
+        coverage = np.asarray(details["coverage"][device][on_period], dtype=float)
+        credited = np.asarray(details["credited_drop"][device][on_period], dtype=float)
+        valid = np.asarray(details["validity"][device][on_period], dtype=bool)
+        eligible = (coverage > 0.0) & valid
+        hits = np.flatnonzero(eligible & (credited >= Q2B_DIAGNOSTIC_DROP_C))
+        unknown = bool(((coverage > 0.0) & ~valid).any())
+        if len(hits):
+            idx = int(hits[0])
+            label = Q2B_ZONE_NAMES[idx]
+            return label, on_start_min, float(credited[idx]), "attained_steady_snapshot", unknown
+        return "unknown" if unknown else "none", math.nan, math.nan, (
+            "first_time_unknown" if unknown else "not_reached"
+        ), unknown
+
+    def first_dynamic_hit(device):
+        case = dynamic_bundle["cases"][device]
+        sim = case["simulation"]
+        on = np.asarray(sim["device_on"], dtype=bool)
+        coverage = np.asarray(case["coverage"], dtype=float)
+        valid = np.asarray(case["base_valid"] & case["valid"], dtype=bool)
+        credited = np.asarray(case["credited_drop"], dtype=float)
+        applicable = on[:, None] & (coverage > 0.0)
+        known = applicable & valid
+        hits = np.argwhere(known & (credited >= Q2B_DIAGNOSTIC_DROP_C))
+        unknown = bool((applicable & ~valid).any())
+        if len(hits):
+            i, k = map(int, hits[0])
+            event_end = float((sim["time_start_s"][i] + sim["dt_s"][i]) / 60.0)
+            earlier_unknown = bool((applicable & ~valid)[:i].any())
+            status = "attained_but_first_time_unknown" if earlier_unknown else "attained"
+            return Q2B_ZONE_NAMES[k], event_end, float(credited[i, k]), status, unknown
+        return "unknown" if unknown else "none", math.nan, math.nan, (
+            "first_time_unknown" if unknown else "not_reached"
+        ), unknown
+
+    for model in ("whole_station_steady", "zoned_steady", "zoned_dynamic_euler"):
+        rows = (dynamic_summary if model == "zoned_dynamic_euler" else summary_by_model[model])
+        details = whole_details if model == "whole_station_steady" else zoned_details
+        for device in Q2B_DEVICES:
+            row = rows.loc[device]
+            if model == "zoned_dynamic_euler":
+                sim = dynamic_bundle["simulations"][device]
+                on_idx = (np.flatnonzero(sim["device_on"]) if device != "Off"
+                          else np.arange(len(sim["device_on"])))
+                times = sim["time_mean_s"][on_idx] / 60.0
+                case = dynamic_bundle["cases"][device]
+                base_values = dynamic_bundle["base_set"][on_idx]
+                base_valid = dynamic_bundle["base_valid"][on_idx]
+                coverage = case["coverage"][on_idx]
+                device_values = coverage * case["set"][on_idx] + (1.0 - coverage) * base_values
+                device_valid = base_valid & case["valid"][on_idx]
+                baseline_hotspot = hotspot(base_values, base_valid, time_min=times)
+                device_hotspot = hotspot(device_values, device_valid, time_min=times)
+                first = first_dynamic_hit(device) if device != "Off" else (
+                    "none", math.nan, math.nan, "not_applicable", False
+                )
+            else:
+                base = np.asarray(details["base_set"][on_period], dtype=float)
+                base_valid = np.asarray(details["base_valid"][on_period], dtype=bool)
+                state = np.asarray(details["states"][device][on_period], dtype=float)
+                coverage = np.asarray(details["coverage"][device][on_period], dtype=float)
+                device_values = coverage * state + (1.0 - coverage) * base
+                device_valid = np.asarray(details["validity"][device][on_period], dtype=bool)
+                average_only = model == "whole_station_steady"
+                baseline_hotspot = hotspot(base, base_valid, average_only=average_only)
+                device_hotspot = hotspot(device_values, device_valid, average_only=average_only)
+                first = first_steady_hit(details, device) if device != "Off" else (
+                    "none", math.nan, math.nan, "not_applicable", False
+                )
+                if average_only and first[0] not in ("none", "unknown"):
+                    first = (
+                        "Central waiting fan footprint" if device == "A" else "Whole station average",
+                        first[1], first[2], first[3], first[4],
+                    )
+
+            first_zone, first_time, first_drop, first_status, on_unknown = first
+            water_unknown = device in ("B", "C")
+            records.append({
+                "model": model,
+                "time_step_s": float(dynamic_bundle["step_s"]) if model == "zoned_dynamic_euler" else math.nan,
+                "device": device,
+                "comparison_window_min": window_min,
+                "support_basis": support_basis,
+                "shared_matched_passenger_h": shared_matched_person_h,
+                "device_on_start_min": on_start_min,
+                "device_on_end_min": on_end_min,
+                "diagnostic_threshold_C": Q2B_DIAGNOSTIC_DROP_C,
+                "baseline_hotspot_zone": baseline_hotspot[0],
+                "baseline_hotspot_SET_C": baseline_hotspot[1],
+                "baseline_hotspot_time_min": baseline_hotspot[2],
+                "device_hotspot_zone": device_hotspot[0],
+                "device_hotspot_SET_C": device_hotspot[1],
+                "device_hotspot_time_min": device_hotspot[2],
+                "first_diagnostic_zone": first_zone,
+                "first_diagnostic_time_min": first_time,
+                "first_diagnostic_improvement_C": first_drop,
+                "first_diagnostic_status": first_status,
+                "first_diagnostic_time_basis": (
+                    "steady snapshot; transition time unresolved" if model != "zoned_dynamic_euler"
+                    else "first 10-second interval end during 15–45 min on pulse"
+                ),
+                "scheduled_passenger_h": float(row["total_scheduled_passenger_h"]),
+                "matched_passenger_h": float(row["matched_passenger_h"]),
+                "unknown_person_h": float(row["unknown_person_h"]),
+                "set_unknown_flag": bool(row["set_unknown_flag"]),
+                "G_active_person_C_h": float(row["G_active_person_C_h"]),
+                "G_afterglow_person_C_h": float(row["G_afterglow_person_C_h"]),
+                "G_total_person_C_h": float(row["G_total_person_C_h"]),
+                "active_energy_kWh": float(row["active_energy_kWh"]),
+                "full_schedule_energy_kWh": float(row["full_schedule_energy_kWh"]),
+                "water_use_L": 0.0 if not water_unknown else math.nan,
+                "water_data_status": (
+                    "unknown; evaporation-water rate not supplied" if water_unknown
+                    else "not applicable; no evaporative water use modeled"
+                ),
+                "field_measurement_status": "unknown; illustrative scenario only",
+            })
+    return pd.DataFrame(records)
+
+
 def _sensitivity_rows(base_bundle):
     cases = [
         ("outdoor_exchange", 0.5, {"outdoor_scale": 0.5, "mixing_scale": 1.0}),
@@ -743,7 +1007,9 @@ def _sensitivity_rows(base_bundle):
     return pd.DataFrame(rows)
 
 
-def _checks(q2a: pd.DataFrame, summaries: pd.DataFrame, bundles):
+def _checks(q2a: pd.DataFrame, summaries: pd.DataFrame, bundles,
+            q2a_queue: pd.DataFrame | None = None,
+            q2b_decisions: pd.DataFrame | None = None):
     for rh in Q2A_RH_LEVELS:
         group = q2a.loc[q2a["relative_humidity_pct"].eq(rh)].set_index("system")
         off = group.loc["Off"]
@@ -755,6 +1021,37 @@ def _checks(q2a: pd.DataFrame, summaries: pd.DataFrame, bundles):
             raise AssertionError("Q2a coverage cannot exceed 100%.")
         if (group["G_actual_person_C_h"] + 1e-10 < group["G_person_C_h"]).any():
             raise AssertionError("Q2a credited G must not exceed the uncapped actual G.")
+        evaporative = group.loc[["B", "C"]]
+        if not evaporative["wet_bulb_limit_pass"].all():
+            raise AssertionError("Q2a evaporative supply must remain at or above the outdoor wet bulb.")
+        if (evaporative["max_supply_temperature_drop_C"] >
+                evaporative["device_temperature_drop_cap_C"] + 1e-8).any():
+            raise AssertionError("Q2a evaporative supply must respect the device temperature-drop cap.")
+
+    if q2a_queue is not None:
+        expected_profiles = set(Q2A_QUEUE_PROFILES)
+        if set(q2a_queue["position_scenario"].unique()) != expected_profiles or len(q2a_queue) != 36:
+            raise AssertionError("Q2a queue table must contain all 3 position scenarios × RH levels × devices.")
+        if not np.allclose(
+            q2a_queue["full_schedule_covered_passenger_h"] + q2a_queue["full_schedule_uncovered_passenger_h"],
+            q2a_queue["full_schedule_passenger_h"], rtol=0.0, atol=1e-10,
+        ):
+            raise AssertionError("Q2a queue scenarios must conserve full-schedule passenger-hours.")
+        if (q2a_queue["effective_beneficiary_person_h"] > q2a_queue["footprint_passenger_h"] + 1e-10).any():
+            raise AssertionError("Q2a effective beneficiaries cannot exceed occupants inside the effective footprint.")
+        if (q2a_queue["diagnostic_beneficiary_person_h"] > q2a_queue["effective_beneficiary_person_h"] + 1e-10).any():
+            raise AssertionError("Q2a threshold-qualified beneficiaries cannot exceed beneficiaries with positive credited improvement.")
+        uniform = q2a_queue.loc[q2a_queue["position_scenario"].eq("uniform")].sort_values(
+            ["relative_humidity_pct", "system"]
+        ).reset_index(drop=True)
+        baseline = q2a.sort_values(["relative_humidity_pct", "system"]).reset_index(drop=True)
+        for column in (
+            "coverage_fraction", "coverage_passenger_h", "G_actual_person_C_h", "G_person_C_h",
+            "comparison_energy_kWh", "full_schedule_energy_kWh", "residual_deficit_person_C_h",
+            "unknown_person_h",
+        ):
+            if not np.allclose(uniform[column], baseline[column], rtol=0.0, atol=1e-10, equal_nan=True):
+                raise AssertionError(f"Uniform Q2a queue results must reproduce the baseline column {column}.")
 
     off_rows = summaries.loc[summaries["device"].eq("Off")]
     if not np.allclose(off_rows["G_active_person_C_h"], 0.0) or not np.allclose(off_rows["G_afterglow_person_C_h"], 0.0):
@@ -778,11 +1075,31 @@ def _checks(q2a: pd.DataFrame, summaries: pd.DataFrame, bundles):
                 raise AssertionError("Q2b explicit moisture update does not close its discrete balance.")
             if float(np.abs(sim["interzone_heat_sum"]).max()) > 1e-8 or float(np.abs(sim["interzone_moisture_sum"]).max()) > 1e-12:
                 raise AssertionError("Symmetric interzone exchange must cancel in the station-wide balance.")
+    if q2b_decisions is not None:
+        expected_models = {"whole_station_steady", "zoned_steady", "zoned_dynamic_euler"}
+        if len(q2b_decisions) != 12 or set(q2b_decisions["model"].unique()) != expected_models:
+            raise AssertionError("Q2b decision comparison must cover 3 model layers × 4 devices.")
+        if set(q2b_decisions["device"].unique()) != set(Q2B_DEVICES):
+            raise AssertionError("Q2b decision comparison must preserve Off/A/B/C inputs.")
+        if not np.allclose(q2b_decisions["diagnostic_threshold_C"], Q2B_DIAGNOSTIC_DROP_C):
+            raise AssertionError("Q2b diagnostic improvement threshold must be explicit and consistent.")
+        full_schedule_ph = float(Q2B_PEOPLE @ Q2B_DURATION_H)
+        direct = q2b_decisions["support_basis"].str.startswith("full shared 15/30/15-min window")
+        if q2b_decisions["unknown_person_h"].max() <= 1e-12:
+            if not direct.all() or not np.allclose(q2b_decisions["shared_matched_passenger_h"], full_schedule_ph):
+                raise AssertionError("Q2b service comparison must assert the full common passenger-hour window.")
+        elif direct.any():
+            raise AssertionError("Q2b with unknown exposure must not claim a direct common-window comparison.")
+        if not q2b_decisions["field_measurement_status"].str.contains("unknown").all():
+            raise AssertionError("Q2b scenario output must keep field measurements explicitly unknown.")
     return {
         "q2a_off_zero_G_and_energy": True,
         "q2a_shared_matched_window": True,
         "q2a_fan_actual_G_ge_credited_G": True,
+        "q2a_queue_occupants_conserved": q2a_queue is not None,
+        "q2a_uniform_queue_reproduces_baseline": q2a_queue is not None,
         "q2b_off_zero_G_and_energy_for_each_model": True,
+        "q2b_decision_rows_use_common_window_or_flag_unknown": q2b_decisions is not None,
         "q2b_fan_air_state_matches_off": True,
         "q2b_euler_balance_residuals_within_tolerance": True,
         "q2b_symmetric_interzone_exchange_cancels": True,
@@ -792,50 +1109,83 @@ def _checks(q2a: pd.DataFrame, summaries: pd.DataFrame, bundles):
     }
 
 
-def _make_q2a_figure(table: pd.DataFrame, path: Path):
+def _make_q2a_figure(table: pd.DataFrame, queue: pd.DataFrame, path: Path):
     rh_levels = list(Q2A_RH_LEVELS)
     systems = ("A", "B", "C")
+    all_systems = ("Off", "A", "B", "C")
     colors = {35.0: "#1565C0", 55.0: "#00897B", 75.0: "#EF6C00"}
-    fig, axes = plt.subplots(2, 2, figsize=(12, 8), constrained_layout=True)
+    profile_colors = {"deviated": "#78909C", "uniform": "#1565C0", "concentrated": "#EF6C00"}
+    fig, axes = plt.subplots(2, 3, figsize=(16, 9), constrained_layout=True)
 
-    def grouped(ax, value, ylabel, title):
-        x = np.arange(len(systems))
-        width = 0.23
+    def grouped(ax, value, ylabel, title, categories=systems):
+        x = np.arange(len(categories))
+        width = 0.22
         for j, rh in enumerate(rh_levels):
             rows = table.loc[table["relative_humidity_pct"].eq(rh)].set_index("system")
-            ax.bar(x + (j - 1) * width, rows.loc[list(systems), value].to_numpy(),
+            ax.bar(x + (j - 1) * width, rows.loc[list(categories), value].to_numpy(),
                    width, label=f"RH {rh:.0f}%", color=colors[rh])
-        ax.set_xticks(x, systems)
+        ax.set_xticks(x, categories)
         ax.set_ylabel(ylabel)
         ax.set_title(title)
         ax.grid(axis="y", alpha=0.22)
         ax.legend(frameon=False)
 
-    grouped(axes[0, 0], "G_person_C_h", "Credited G (person·°C·h)", "Credited cooling service")
-    grouped(axes[0, 1], "efficiency_person_C_h_per_kWh", "G / kWh", "Service per comparison kWh")
-    grouped(axes[1, 0], "residual_deficit_person_C_h", "Residual deficit (person·°C·h)", "Remaining SET deficit")
+    grouped(axes[0, 0], "G_person_C_h", "Credited G (person·°C·h)", "Uniform queue: credited service")
+    grouped(axes[0, 1], "efficiency_person_C_h_per_kWh", "G / kWh", "Uniform queue: service per kWh")
+    grouped(axes[0, 2], "residual_deficit_person_C_h", "Residual deficit (person·°C·h)",
+            "Remaining SET deficit, including Off", categories=all_systems)
+
+    selected = queue.loc[queue["relative_humidity_pct"].eq(55.0)]
+    x = np.arange(len(all_systems))
+    width = 0.22
+    for j, profile in enumerate(Q2A_QUEUE_PROFILES):
+        rows = selected.loc[selected["position_scenario"].eq(profile)].set_index("system")
+        axes[1, 0].bar(x + (j - 1) * width, rows.loc[list(all_systems), "G_person_C_h"].to_numpy(),
+                       width, label=profile.title(), color=profile_colors[profile])
+    axes[1, 0].set_xticks(x, all_systems)
+    axes[1, 0].set_ylabel("Credited G (person·°C·h)")
+    axes[1, 0].set_title("Queue position sensitivity at RH 55%")
+    axes[1, 0].grid(axis="y", alpha=0.22)
+    axes[1, 0].legend(frameon=False)
+
     x = np.arange(len(rh_levels))
     a_rows = table.loc[table["system"].eq("A")].set_index("relative_humidity_pct").loc[rh_levels]
-    axes[1, 1].bar(x - 0.18, a_rows["G_actual_person_C_h"], 0.36, label="Service before 3°C cap", color="#90A4AE")
-    axes[1, 1].bar(x + 0.18, a_rows["G_person_C_h"], 0.36, label="Credited after 3°C cap", color="#1565C0")
+    axes[1, 1].bar(x - 0.18, a_rows["G_actual_person_C_h"], 0.36, label="Before 3°C cap", color="#90A4AE")
+    axes[1, 1].bar(x + 0.18, a_rows["G_person_C_h"], 0.36, label="After 3°C cap", color="#1565C0")
     axes[1, 1].set_xticks(x, [f"{rh:.0f}%" for rh in rh_levels])
     axes[1, 1].set_xlabel("Relative humidity")
     axes[1, 1].set_ylabel("G (person·°C·h)")
-    axes[1, 1].set_title("Fan A: actual vs. 3°C credited cap")
+    axes[1, 1].set_title("Fan A: actual vs. credited improvement")
     axes[1, 1].grid(axis="y", alpha=0.22)
     axes[1, 1].legend(frameon=False, fontsize=8)
+
+    axes[1, 2].axis("off")
+    axes[1, 2].text(
+        0.02, 0.98,
+        "Scenario inputs\n\n"
+        "Shelter area: 30 m²; concentric rings: 12 / 12 / 6 m².\n"
+        "Inner-ring density weight: 0.5 / 1 / 2; counts are normalized, so every period keeps its original attendance.\n"
+        "Nominal footprints A / B / C: 12 / 24 / 48 m²; effective area is clipped to the 30 m² shelter.\n"
+        "B/C supply uses the wet-bulb limit, 75% effectiveness and maximum drops of 5 / 8°C.\n"
+        "Evaporation-water rate and field measurements were not supplied; water use and field validation remain unknown.",
+        va="top", ha="left", wrap=True, fontsize=9, color="#37474F",
+        bbox={"boxstyle": "round,pad=0.6", "facecolor": "#F3F6F8", "edgecolor": "#CFD8DC"},
+    )
+
     unknown = table.groupby("relative_humidity_pct")["shared_unknown_person_h"].first()
     fig.suptitle("Q2a | Matched three-period device comparison", fontsize=15, fontweight="bold")
     fig.text(0.5, -0.015,
-             "Assumption scenario; all strategies use one shared SET-valid window per RH. " +
+             "Illustrative scenario; all strategies use one shared SET-valid window per RH. " +
              "Shared unknown passenger-hours: " + ", ".join(f"RH {rh:.0f}%: {unknown.loc[rh]:.2f}" for rh in rh_levels) + ".",
              ha="center", fontsize=8, color="#455A64")
     fig.savefig(path, dpi=190, bbox_inches="tight")
     plt.close(fig)
 
 
-def _make_q2b_figure(zones: pd.DataFrame, summary: pd.DataFrame, path: Path):
+def _make_q2b_figure(zones: pd.DataFrame, summary: pd.DataFrame, decisions: pd.DataFrame,
+                    whole_details: dict, path: Path):
     colors = {"Off": "#37474F", "A": "#1565C0", "B": "#00897B", "C": "#EF6C00"}
+    zone_styles = {"Entrance": (":", "o"), "Central waiting": ("-", "s"), "Platform edge": ("--", "^")}
     fig, axes = plt.subplots(2, 2, figsize=(13, 9), constrained_layout=True)
     on_start, on_end = 15.0, 45.0
     for ax in axes.flat[:3]:
@@ -848,12 +1198,22 @@ def _make_q2b_figure(zones: pd.DataFrame, summary: pd.DataFrame, path: Path):
         for zone in Q2B_ZONE_NAMES:
             d = zones.loc[zones["device"].eq(device) & zones["zone"].eq(zone)]
             label = f"{device} · {zone}"
+            linestyle, marker = zone_styles[zone]
+            markevery = max(1, int(round(300.0 / float(d["time_step_s"].iloc[0]))))
             axes[0, 0].plot(d["time_start_min"], d["temperature_c"],
                             color=colors[device], lw=1.8 if device == "B" else 1.3,
-                            ls="-" if device == "B" else "--", alpha=0.95, label=label)
+                            ls=linestyle, marker=marker, markevery=markevery, ms=2.7,
+                            alpha=0.95, label=label)
     axes[0, 0].set_title("Air temperature and B propagation")
     axes[0, 0].set_xlabel("Elapsed time (min)")
     axes[0, 0].set_ylabel("Zone mean air temperature (°C)")
+    axes[0, 0].legend(frameon=False, fontsize=7, ncol=2)
+    whole_b_by_period = np.asarray(whole_details["air_temperature"]["B"], dtype=float).mean(axis=1)
+    edges = np.r_[0.0, np.cumsum(Q2B_DURATION_H) * 60.0]
+    reference_x = np.array([edges[0], edges[1], edges[1], edges[2], edges[2], edges[3]])
+    reference_y = np.repeat(whole_b_by_period, 2)
+    axes[0, 0].plot(reference_x, reference_y, color="#8E24AA", ls=":", lw=1.8,
+                    label="Whole-station B steady average by period")
     axes[0, 0].legend(frameon=False, fontsize=7, ncol=2)
 
     # Local fan coverage is separated from the remainder of the waiting zone.
@@ -874,9 +1234,11 @@ def _make_q2b_figure(zones: pd.DataFrame, summary: pd.DataFrame, path: Path):
     for device in ("Off", "B"):
         for zone in Q2B_ZONE_NAMES:
             d = zones.loc[zones["device"].eq(device) & zones["zone"].eq(zone)]
+            linestyle, marker = zone_styles[zone]
+            markevery = max(1, int(round(300.0 / float(d["time_step_s"].iloc[0]))))
             axes[1, 0].plot(d["time_start_min"], d["relative_humidity_pct"],
                             color=colors[device], lw=1.8 if device == "B" else 1.3,
-                            ls="-" if device == "B" else "--", alpha=0.95,
+                            ls=linestyle, marker=marker, markevery=markevery, ms=2.7, alpha=0.95,
                             label=f"{device} · {zone}")
     axes[1, 0].set_title("Humidity response by zone")
     axes[1, 0].set_xlabel("Elapsed time (min)")
@@ -896,9 +1258,12 @@ def _make_q2b_figure(zones: pd.DataFrame, summary: pd.DataFrame, path: Path):
     axes[1, 1].legend(frameon=False, fontsize=8)
 
     fig.suptitle("Q2b | Same 120 m² station under a 15/30/15 min pulse", fontsize=15, fontweight="bold")
+    dynamic_unknown = decisions.loc[decisions["model"].eq("zoned_dynamic_euler")].set_index("device")["unknown_person_h"]
     fig.text(0.5, -0.015,
-             "Illustrative inputs from the local Q2b example; Euler results are internal scenario checks, not field validation. "
-             "Off-phase B/C G is reported separately as post-shutoff state carryover.",
+             "Illustrative assumptions; model SET-unknown passenger-hours: " +
+             ", ".join(f"{device} {dynamic_unknown.loc[device]:.2f}" for device in Q2B_DEVICES) +
+             ". B/C water use and station field measurements are unknown. Off-phase B/C G is post-shutoff carryover. "
+             "Zone styles: Entrance dotted/o, Central solid/square, Platform dashed/triangle; coincident segments may overlap.",
              ha="center", fontsize=8, color="#455A64")
     fig.savefig(path, dpi=190, bbox_inches="tight")
     plt.close(fig)
@@ -928,7 +1293,9 @@ def run(out: Path, figures: Path):
 
     q2a = _run_q2a()
     q2a.to_csv(out / "q2a_devices.csv", index=False, float_format="%.8g")
-    _make_q2a_figure(q2a, figures / "q2a_devices.png")
+    q2a_queue = _q2a_queue_sensitivity()
+    q2a_queue.to_csv(out / "q2a_queue_sensitivity.csv", index=False, float_format="%.10g")
+    _make_q2a_figure(q2a, q2a_queue, figures / "q2a_devices.png")
 
     steady_whole, whole_details = _steady_bundle(zoned=False)
     steady_zoned, zoned_details = _steady_bundle(zoned=True)
@@ -936,6 +1303,10 @@ def run(out: Path, figures: Path):
     dynamic_summaries = [_dynamic_summary(dynamic_bundles[10.0])]
     q2b_summary = pd.concat([steady_whole, steady_zoned, *dynamic_summaries], ignore_index=True)
     q2b_summary.to_csv(out / "q2b_summary.csv", index=False, float_format="%.8g")
+    q2b_decisions = _q2b_decision_comparison(
+        q2b_summary, whole_details, zoned_details, dynamic_bundles[10.0],
+    )
+    q2b_decisions.to_csv(out / "q2b_decision_comparison.csv", index=False, float_format="%.8g")
     q2b_zones = _dynamic_zone_rows(dynamic_bundles[10.0])
     q2b_zones.to_csv(out / "q2b_zones.csv", index=False, float_format="%.8g")
     convergence = _convergence_rows(dynamic_bundles)
@@ -943,8 +1314,8 @@ def run(out: Path, figures: Path):
     sensitivity = _sensitivity_rows(dynamic_bundles[10.0])
     sensitivity.to_csv(out / "q2b_sensitivity.csv", index=False, float_format="%.8g")
 
-    checks = _checks(q2a, q2b_summary, dynamic_bundles)
-    _make_q2b_figure(q2b_zones, q2b_summary, figures / "q2b_station.png")
+    checks = _checks(q2a, q2b_summary, dynamic_bundles, q2a_queue, q2b_decisions)
+    _make_q2b_figure(q2b_zones, q2b_summary, q2b_decisions, whole_details, figures / "q2b_station.png")
     stability_max = max(
         float(max(sim["stability_heat"].max(), sim["stability_moisture"].max()))
         for bundle in dynamic_bundles.values() for sim in bundle["simulations"].values()
@@ -973,10 +1344,18 @@ def run(out: Path, figures: Path):
             "relative_humidity_levels_pct": list(Q2A_RH_LEVELS),
             "occupants": Q2A_PEOPLE.tolist(),
             "period_duration_h": Q2A_DURATION_H.tolist(),
+            "area_m2": Q2A_AREA_M2,
+            "queue_position_scenarios": {
+                "concentric_ring_areas_m2": Q2A_RING_AREAS_M2.tolist(),
+                "inner_density_weights": Q2A_QUEUE_PROFILES,
+                "total_occupants_conserved": True,
+            },
+            "evaporative_supply_rule": "75% effectiveness toward outdoor wet bulb, capped at 5°C for B and 8°C for C.",
             "radiant_temperature_c": RADIANT_C,
             "target_set_c": TARGET_SET_C,
             "matched_window_rule": "Per RH, retain the same periods only if Off and every device SET is within the model domain and RH is physical.",
             "unknown_hours_note": "Unknown passenger-hours are excluded from matched G/residual calculations and reported per strategy plus as the shared exclusion.",
+            "water_use_note": "B/C evaporation-water rates are not supplied; water consumption is unknown.",
         },
         "q2b": {
             "zone_names": list(Q2B_ZONE_NAMES),
@@ -988,6 +1367,9 @@ def run(out: Path, figures: Path):
             "steady_layers": ["whole_station_steady", "zoned_steady"],
             "dynamic_layer": "three-zone explicit Euler; 10 s base output; 5 s and 2.5 s refinement checks",
             "device_off_carryover": "Active-on G and post-shutoff carryover G are separated; B/C retain environmental state after supply stops.",
+            "comparison_support_basis": q2b_decisions[["support_basis"]].iloc[0, 0],
+            "diagnostic_improvement_threshold_c": Q2B_DIAGNOSTIC_DROP_C,
+            "field_measurements": "unknown; all outputs are illustrative scenarios, not station observations",
             "occupant_moisture": "omitted, matching the original local Q2b example",
             "condensation": "not modeled; supersaturated RH is flagged as physically invalid and becomes unknown for SET evaluation",
             "unknown_hours_note": "SET-invalid passenger-hours are excluded from matched model comparisons and reported by device and as shared exclusions.",
@@ -1008,14 +1390,18 @@ def run(out: Path, figures: Path):
 
     return {
         "q2a_csv": out / "q2a_devices.csv",
+        "q2a_queue_sensitivity_csv": out / "q2a_queue_sensitivity.csv",
         "q2a_figure": figures / "q2a_devices.png",
         "q2b_summary_csv": out / "q2b_summary.csv",
         "q2b_summary_json": out / "q2b_summary.json",
+        "q2b_decision_comparison_csv": out / "q2b_decision_comparison.csv",
         "q2b_zones_csv": out / "q2b_zones.csv",
         "q2b_convergence_csv": out / "q2b_convergence.csv",
         "q2b_sensitivity_csv": out / "q2b_sensitivity.csv",
         "q2b_figure": figures / "q2b_station.png",
         "q2a_rows": int(len(q2a)),
+        "q2a_queue_sensitivity_rows": int(len(q2a_queue)),
+        "q2b_decision_comparison_rows": int(len(q2b_decisions)),
         "q2b_zone_rows": int(len(q2b_zones)),
         "all_convergence_tolerance_pairs_pass": bool(convergence["pass_all_tolerances"].all()),
         "checks": checks,
