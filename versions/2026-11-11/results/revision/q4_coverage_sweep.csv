@@ -1,0 +1,15 @@
+venue_id,minimum_effective_coverage,feasible,winner_policy_id,service_person_c_h
+abu_dhabi_amphitheatre,0.25,True,P011,31767.89485309548
+abu_dhabi_amphitheatre,0.35,True,P011,31767.89485309548
+abu_dhabi_amphitheatre,0.5,False,,
+abu_dhabi_amphitheatre,0.65,False,,
+abu_dhabi_amphitheatre,0.75,False,,
+abu_dhabi_amphitheatre,0.9,False,,
+abu_dhabi_amphitheatre,1.0,False,,
+miami_station,0.25,True,P011,155508.74998899215
+miami_station,0.35,True,P011,155508.74998899215
+miami_station,0.5,False,,
+miami_station,0.65,False,,
+miami_station,0.75,False,,
+miami_station,0.9,False,,
+miami_station,1.0,False,,

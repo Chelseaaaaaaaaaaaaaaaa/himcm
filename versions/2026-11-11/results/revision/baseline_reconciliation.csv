@@ -1,0 +1,7 @@
+venue_id,system,legacy_policy_id,old_comparison_hours,new_full_valid_hours,old_person_hours,new_legacy_window_person_hours,old_service_person_c_h,new_legacy_window_service_person_c_h,old_comparison_energy_kwh,new_legacy_window_energy_kwh,new_zone_window_person_hours,new_zone_window_service_person_c_h,new_zone_window_energy_kwh,new_full_schedule_energy_kwh,historical_window_matches
+abu_dhabi_amphitheatre,A,P001,564,564,51500.55588,51500.55588,17574.32449,17276.3833,1692,1692,53256.3454,17758.97736,1823.5,1932,False
+abu_dhabi_amphitheatre,B,P002,564,564,51500.55588,51500.55588,12640.65104,12722.07229,4737.6,4737.6,53256.3454,13092.42422,5088,5409.6,False
+abu_dhabi_amphitheatre,C,P003,564,564,51500.55588,51500.55588,13982.95586,14040.84408,5640,5640,53256.3454,14434.83194,6005,6440,False
+miami_station,A,P001,1564,1564,137754.5309,137754.5309,117932.7672,118319.1903,3910,3910,137754.5309,118319.1903,3910,3910,False
+miami_station,B,P002,1564,1564,137754.5309,137754.5309,98814.40399,100882.3537,9384,9384,137754.5309,100882.3537,9384,9384,False
+miami_station,C,P003,1564,1564,137754.5309,137754.5309,129660.8781,132214.3969,11730,11730,137754.5309,132214.3969,11730,11730,False

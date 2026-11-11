@@ -1,0 +1,9 @@
+# Tested together on Python 3.9.6; Python 3.9-3.12 recommended.
+# Core scientific and comfort dependencies. pip resolves plotting/date helpers.
+numpy==2.0.2
+pandas==2.3.3
+scipy==1.13.1
+matplotlib==3.9.4
+PsychroLib==2.5.0
+pythermalcomfort==3.3.0
+numba==0.60.0

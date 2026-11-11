@@ -1,0 +1,8 @@
+quantity,unit,definition,reason_or_limitation
+product_storage_service,kg h,Integral of represented product mass verified at or below its product-specific target,Primary freezer service; require matched inventory and product-core temperature evidence
+electricity,kWh,Meter the same period and total agreed refrigeration-system boundary,Resource denominator; low electricity alone can mean the freezer failed to preserve products
+service_efficiency,kg h / kWh,Verified product mass-hours divided by matched electricity; interval maxima give a lower bound,"Do not compare different targets, food types, loading schedules or meter boundaries as equal service"
+temperature_reliability,h and kg h,"Report gaps, unknown inventory and unverified service separately","An interval maximum above target establishes an excursion, but not its duration"
+equipment_context,"m2, deg C, category","Compare display size, case class, rating, ambient conditions and enclosure","Display-area electricity intensity is a planning proxy, not delivered product cooling or COP"
+thermal_load_and_waste,"kg, deg C, kWh","Record loading mass and entry temperature, infiltration, defrost and auxiliaries",Distinguish useful product preservation and pull-down from heat leakage and parasitic electricity
+human_cooling_analogy,person deg C h / kWh,Useful target-limited thermal-comfort improvement weighted by visitors and duration,Q2-Q4 replace product mass by people and temperature compliance by measured comfort relief; report unmet need and unknown exposure

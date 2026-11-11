@@ -1,0 +1,18 @@
+parameter,value,status,interpretation
+capital_usd,"(150.0, 700.0, 1200.0)",planning_assumption,Assumed purchase price per A/B/C unit; full capital charged in first season
+electricity_usd_kwh,0.2,planning_assumption,Explicit scenario assumption; operator calibration pending
+water_usd_l,0.004,planning_assumption,Explicit scenario assumption; operator calibration pending
+maintenance_fraction,0.03,planning_assumption,Assumed first-season maintenance as fraction of capital
+coverage_designs,"(0.15, 0.35, 0.65, 1.0)",planning_assumption,Explicit scenario assumption; operator calibration pending
+minimum_coverage,0.25,planning_assumption,Illustrative relief coverage planning gate; not a safety limit
+minimum_mean_drop_c,0.4,planning_assumption,Illustrative mean useful SET improvement gate; not a safety limit
+maximum_worsened_fraction,0.005,planning_assumption,Illustrative non-worsening planning gate; not a safety limit
+maximum_daily_runtime_h,17,planning_assumption,Illustrative equipment operating gate; confirm equipment rating
+hot_controller_set_c,30.0,planning_assumption,Illustrative baseline SET controller trigger; not a health threshold
+minimum_evaluable_person_fraction,0.8,planning_assumption,Illustrative minimum comparison support; unknown time is not safe time
+abu_dhabi_amphitheatre.budget_usd,10000.0,planning_assumption,Illustrative venue resource envelope
+abu_dhabi_amphitheatre.energy_cap_kwh,2200.0,planning_assumption,Illustrative venue resource envelope
+miami_station.budget_usd,8500.0,planning_assumption,Illustrative venue resource envelope
+miami_station.energy_cap_kwh,4500.0,planning_assumption,Illustrative venue resource envelope
+heat_stress_test,+2 C at fixed outdoor humidity ratio,scenario_not_forecast,"Sensitivity perturbation, not a climate projection or return-period event"
+heat_safety_limit,not supplied,unconfirmed,No operator-approved heat safety threshold or vulnerable-visitor model supplied; SET targets and planning gates cannot certify safety.

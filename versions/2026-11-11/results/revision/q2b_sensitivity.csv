@@ -1,0 +1,9 @@
+perturbed_parameter,factor,device,G_active_person_C_h,G_afterglow_person_C_h,G_total_person_C_h,delta_G_total_person_C_h,delta_G_total_pct,active_energy_kWh,residual_deficit_person_C_h,unknown_person_h,max_temperature_c,max_RH_pct
+outdoor_exchange,0.5,Off,0,0,0,0,,0,175.79475,0,36.331462,54.935629
+outdoor_exchange,0.5,A,3.7454987,0,3.7454987,-0.0045013292,-0.12003545,0.125,172.04925,0,36.331462,54.935629
+outdoor_exchange,0.5,B,20.768742,1.0075371,21.77628,1.8272899,9.1598117,0.6,154.01847,0,35.327347,62.393147
+outdoor_exchange,0.5,C,24.990384,1.4215506,26.411934,2.6947706,11.362112,1.25,149.38282,0,34.953115,71.043825
+interzone_mixing,0.5,Off,0,0,0,0,,0,172.97512,0,35.726532,54.935629
+interzone_mixing,0.5,A,3.75,0,3.75,0,0,0.125,169.22512,0,35.726532,54.935629
+interzone_mixing,0.5,B,20.037265,0.66408432,20.701349,0.75235927,3.7714154,0.6,152.27377,0,35.099544,63.026036
+interzone_mixing,0.5,C,23.708337,0.945662,24.653999,0.9368351,3.9500301,1.25,148.32112,0,34.833242,71.311028

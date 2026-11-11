@@ -1,0 +1,711 @@
+{
+  "method": "Native-resolution PNG cropping; no resampling or generative edits.",
+  "source_status": "Engineering concept illustrations; fields, routes, schedules and curves are schematic.",
+  "notes": [
+    "Embedded overlays remain in the main view because they are part of the raster source.",
+    "Standalone crops are also provided for those overlays.",
+    "Only stray adjacent-panel labels/footer fragments in two passenger crops are cleared to white."
+  ],
+  "parts": [
+    {
+      "source": "01_canopy_design.png",
+      "source_sha256": "55b7468a9205100c2761e86d8e8ec4012980703486d0562d8248dee09136d4ad",
+      "file": "01_canopy_design/01_amphitheatre_cutaway.png",
+      "bbox": [
+        8,
+        88,
+        1128,
+        697
+      ],
+      "size_px": [
+        1120,
+        609
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "0daa723eb3cdfdf029d66ee508e3394c2555d36df1dcb5dae4373b4b1cc26aa6"
+    },
+    {
+      "source": "01_canopy_design.png",
+      "source_sha256": "55b7468a9205100c2761e86d8e8ec4012980703486d0562d8248dee09136d4ad",
+      "file": "01_canopy_design/02_morning_shadow_plan.png",
+      "bbox": [
+        1137,
+        118,
+        1530,
+        305
+      ],
+      "size_px": [
+        393,
+        187
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "87143233628e4051053e12cede77aafbe783f5a4d5f716c008f865856059ae9d"
+    },
+    {
+      "source": "01_canopy_design.png",
+      "source_sha256": "55b7468a9205100c2761e86d8e8ec4012980703486d0562d8248dee09136d4ad",
+      "file": "01_canopy_design/03_midday_shadow_plan.png",
+      "bbox": [
+        1137,
+        313,
+        1530,
+        501
+      ],
+      "size_px": [
+        393,
+        188
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "0f7ee187452b754c9b2d9fbd813a0e9f00c15dcc8918b54ac780c93fcde10b8c"
+    },
+    {
+      "source": "01_canopy_design.png",
+      "source_sha256": "55b7468a9205100c2761e86d8e8ec4012980703486d0562d8248dee09136d4ad",
+      "file": "01_canopy_design/04_afternoon_shadow_plan.png",
+      "bbox": [
+        1137,
+        508,
+        1530,
+        698
+      ],
+      "size_px": [
+        393,
+        190
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "7585b017ddee2f45df6e5613e54751abf33dab0ff0ddeee8d6d287736f4491e4"
+    },
+    {
+      "source": "01_canopy_design.png",
+      "source_sha256": "55b7468a9205100c2761e86d8e8ec4012980703486d0562d8248dee09136d4ad",
+      "file": "01_canopy_design/05_canopy_candidate_a.png",
+      "bbox": [
+        9,
+        814,
+        305,
+        992
+      ],
+      "size_px": [
+        296,
+        178
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "48bc1648b5079d803a1ccdcf49dd2f166e2a731e81030a3a7f1c9fdf6e75431e"
+    },
+    {
+      "source": "01_canopy_design.png",
+      "source_sha256": "55b7468a9205100c2761e86d8e8ec4012980703486d0562d8248dee09136d4ad",
+      "file": "01_canopy_design/06_canopy_candidate_b.png",
+      "bbox": [
+        310,
+        814,
+        606,
+        992
+      ],
+      "size_px": [
+        296,
+        178
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "053cccd05b5135b71e6bb7bddb51a01c3f8c451549c4b4e74f4f042b33475798"
+    },
+    {
+      "source": "01_canopy_design.png",
+      "source_sha256": "55b7468a9205100c2761e86d8e8ec4012980703486d0562d8248dee09136d4ad",
+      "file": "01_canopy_design/07_canopy_candidate_c.png",
+      "bbox": [
+        609,
+        814,
+        902,
+        992
+      ],
+      "size_px": [
+        293,
+        178
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "fc5bda4f84248c2760949b237e25971a4468a9e8f5e6a0dc7b07a30a46195db7"
+    },
+    {
+      "source": "01_canopy_design.png",
+      "source_sha256": "55b7468a9205100c2761e86d8e8ec4012980703486d0562d8248dee09136d4ad",
+      "file": "01_canopy_design/08_cost_discomfort_tradeoff.png",
+      "bbox": [
+        911,
+        811,
+        1216,
+        984
+      ],
+      "size_px": [
+        305,
+        173
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "0a0bd0cd811e1e78f3710b3859a9c8ad62e9973a81a5ecd4ab4b93783bb20c24"
+    },
+    {
+      "source": "01_canopy_design.png",
+      "source_sha256": "55b7468a9205100c2761e86d8e8ec4012980703486d0562d8248dee09136d4ad",
+      "file": "01_canopy_design/09_inverse_design_workflow.png",
+      "bbox": [
+        1227,
+        810,
+        1529,
+        890
+      ],
+      "size_px": [
+        302,
+        80
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "7e5058b60721543bd1bd24b3c67e13a6961d832fd9c94bb4c9ba5a8467dda089"
+    },
+    {
+      "source": "01_canopy_design.png",
+      "source_sha256": "55b7468a9205100c2761e86d8e8ec4012980703486d0562d8248dee09136d4ad",
+      "file": "01_canopy_design/10_radiant_exposure_scale.png",
+      "bbox": [
+        1228,
+        895,
+        1529,
+        975
+      ],
+      "size_px": [
+        301,
+        80
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "e50090760c228c8a4008f66c5ab331ab2e721af2995aeaabd3818563fd7cc568"
+    },
+    {
+      "source": "01_canopy_design.png",
+      "source_sha256": "55b7468a9205100c2761e86d8e8ec4012980703486d0562d8248dee09136d4ad",
+      "file": "01_canopy_design/11_process_and_field_legend.png",
+      "bbox": [
+        9,
+        700,
+        1127,
+        763
+      ],
+      "size_px": [
+        1118,
+        63
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "8de5619e1364243e218b7fe5a53adc38e9fecd490602ff873bec6cefe2a9521f"
+    },
+    {
+      "source": "02_passenger_exposure.png",
+      "source_sha256": "75cb11319d3ced07c67718e5ebbd56523f9dca3ebbbed0f8da9123a7811d681e",
+      "file": "02_passenger_exposure/01_station_cutaway.png",
+      "bbox": [
+        0,
+        0,
+        1010,
+        1024
+      ],
+      "size_px": [
+        1010,
+        1024
+      ],
+      "cleared_non_panel_rects": [
+        [
+          886,
+          984,
+          1010,
+          1024
+        ],
+        [
+          985,
+          397,
+          1010,
+          984
+        ]
+      ],
+      "sha256": "72a66f902f0f850f82483ae39490b81eb6ed27c1f15c2f0206d6a4a2ddac58a3"
+    },
+    {
+      "source": "02_passenger_exposure.png",
+      "source_sha256": "75cb11319d3ced07c67718e5ebbd56523f9dca3ebbbed0f8da9123a7811d681e",
+      "file": "02_passenger_exposure/02_station_floor_plan.png",
+      "bbox": [
+        1016,
+        0,
+        1536,
+        317
+      ],
+      "size_px": [
+        520,
+        317
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "2913ac6c9bfd879ce9315b0654779d542f4e0d35b21568d8d84b8ea6b066c169"
+    },
+    {
+      "source": "02_passenger_exposure.png",
+      "source_sha256": "75cb11319d3ced07c67718e5ebbd56523f9dca3ebbbed0f8da9123a7811d681e",
+      "file": "02_passenger_exposure/03_floor_plan_legend.png",
+      "bbox": [
+        1021,
+        321,
+        1525,
+        382
+      ],
+      "size_px": [
+        504,
+        61
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "604eb63852e5730f521c2fde5509d67c4ccf01d3666567d37df9a486408b9906"
+    },
+    {
+      "source": "02_passenger_exposure.png",
+      "source_sha256": "75cb11319d3ced07c67718e5ebbd56523f9dca3ebbbed0f8da9123a7811d681e",
+      "file": "02_passenger_exposure/04_time_zone_diagram.png",
+      "bbox": [
+        985,
+        397,
+        1536,
+        650
+      ],
+      "size_px": [
+        551,
+        253
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "770f740f0c6c0cfbec6e221a0648c0a051b8261fb55844214f66c8efb3fb87c3"
+    },
+    {
+      "source": "02_passenger_exposure.png",
+      "source_sha256": "75cb11319d3ced07c67718e5ebbd56523f9dca3ebbbed0f8da9123a7811d681e",
+      "file": "02_passenger_exposure/05_accumulated_discomfort.png",
+      "bbox": [
+        985,
+        662,
+        1536,
+        952
+      ],
+      "size_px": [
+        551,
+        290
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "d2739db74497778a92cbc7fd60339ac48e02a145f6c5ba1c9da3a121091c59d8"
+    },
+    {
+      "source": "02_passenger_exposure.png",
+      "source_sha256": "75cb11319d3ced07c67718e5ebbd56523f9dca3ebbbed0f8da9123a7811d681e",
+      "file": "02_passenger_exposure/06_thermal_journey_legend.png",
+      "bbox": [
+        574,
+        714,
+        971,
+        955
+      ],
+      "size_px": [
+        397,
+        241
+      ],
+      "cleared_non_panel_rects": [
+        [
+          574,
+          890,
+          785,
+          955
+        ]
+      ],
+      "sha256": "260f525f3994c6652846cd36cbf899cdfdde920a674201081db995c5d3c204c0"
+    },
+    {
+      "source": "03_spatial_microclimate.png",
+      "source_sha256": "15dfd7888298527f7f959aeaa3e19d4bb33b7ec4593efd39ea6e3c5dda51e321",
+      "file": "03_spatial_microclimate/01_station_microclimate_cutaway.png",
+      "bbox": [
+        0,
+        99,
+        1107,
+        675
+      ],
+      "size_px": [
+        1107,
+        576
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "ddb645ae02ff18fd2a8e6952853dbbe0db0a3220d384e32b811bbcbdc9a3f9a5"
+    },
+    {
+      "source": "03_spatial_microclimate.png",
+      "source_sha256": "15dfd7888298527f7f959aeaa3e19d4bb33b7ec4593efd39ea6e3c5dda51e321",
+      "file": "03_spatial_microclimate/02_ankle_height_plan.png",
+      "bbox": [
+        1126,
+        112,
+        1520,
+        258
+      ],
+      "size_px": [
+        394,
+        146
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "f709652b0cefcbbce646fc373c3c0a55e80c74c11ef51218745fbfa58e544714"
+    },
+    {
+      "source": "03_spatial_microclimate.png",
+      "source_sha256": "15dfd7888298527f7f959aeaa3e19d4bb33b7ec4593efd39ea6e3c5dda51e321",
+      "file": "03_spatial_microclimate/03_seated_head_plan.png",
+      "bbox": [
+        1126,
+        261,
+        1520,
+        409
+      ],
+      "size_px": [
+        394,
+        148
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "5dddffa75a36cdd451e372b920a9a3fcfa1ca4a1c872ce93b4a440b600c20fe0"
+    },
+    {
+      "source": "03_spatial_microclimate.png",
+      "source_sha256": "15dfd7888298527f7f959aeaa3e19d4bb33b7ec4593efd39ea6e3c5dda51e321",
+      "file": "03_spatial_microclimate/04_standing_head_plan.png",
+      "bbox": [
+        1126,
+        412,
+        1520,
+        560
+      ],
+      "size_px": [
+        394,
+        148
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "272a8124dffb7dbae8c55353f14618cd0bd49baa6cca7cf3c293392a90cd5f6a"
+    },
+    {
+      "source": "03_spatial_microclimate.png",
+      "source_sha256": "15dfd7888298527f7f959aeaa3e19d4bb33b7ec4593efd39ea6e3c5dda51e321",
+      "file": "03_spatial_microclimate/05_air_temperature_scale.png",
+      "bbox": [
+        1136,
+        577,
+        1519,
+        660
+      ],
+      "size_px": [
+        383,
+        83
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "42f2cb95c2c5d8916719c562b27c207914176d37335f670ce2b7d092da9d2fc6"
+    },
+    {
+      "source": "03_spatial_microclimate.png",
+      "source_sha256": "15dfd7888298527f7f959aeaa3e19d4bb33b7ec4593efd39ea6e3c5dda51e321",
+      "file": "03_spatial_microclimate/06_humidity_inset.png",
+      "bbox": [
+        796,
+        552,
+        1074,
+        669
+      ],
+      "size_px": [
+        278,
+        117
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "f06baf557c0098a29b256af6075bb548d5633ccba930a36413f2fd0a15bf5e74"
+    },
+    {
+      "source": "03_spatial_microclimate.png",
+      "source_sha256": "15dfd7888298527f7f959aeaa3e19d4bb33b7ec4593efd39ea6e3c5dda51e321",
+      "file": "03_spatial_microclimate/07_longitudinal_section.png",
+      "bbox": [
+        0,
+        690,
+        926,
+        980
+      ],
+      "size_px": [
+        926,
+        290
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "42efd3f8da3961d4f6b5231586d815d3fcd80bdfe5b0b5467e657344e251f891"
+    },
+    {
+      "source": "03_spatial_microclimate.png",
+      "source_sha256": "15dfd7888298527f7f959aeaa3e19d4bb33b7ec4593efd39ea6e3c5dda51e321",
+      "file": "03_spatial_microclimate/08_fan_comfort_comparison.png",
+      "bbox": [
+        936,
+        690,
+        1284,
+        980
+      ],
+      "size_px": [
+        348,
+        290
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "dfba6125aaa4ea462451bbd284431b6aa9d913b54ba71244c41521e5eb89d38a"
+    },
+    {
+      "source": "03_spatial_microclimate.png",
+      "source_sha256": "15dfd7888298527f7f959aeaa3e19d4bb33b7ec4593efd39ea6e3c5dda51e321",
+      "file": "03_spatial_microclimate/09_airflow_legend.png",
+      "bbox": [
+        1292,
+        690,
+        1536,
+        980
+      ],
+      "size_px": [
+        244,
+        290
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "c96a91b616e2e3eed092203291c638a3282981084ab154c6b308414f8e654519"
+    },
+    {
+      "source": "04_freezer_product_model.png",
+      "source_sha256": "f5d1d68d3244ceef90fa62032a2b385cdc9b4fb4001fca57f869d070b3e02085",
+      "file": "04_freezer_product_model/01_exploded_freezer.png",
+      "bbox": [
+        216,
+        108,
+        983,
+        981
+      ],
+      "size_px": [
+        767,
+        873
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "29f8ba9814d2ef3e9669f43d5b5b99046781ec09f5a59f5a176ac74e13fc9c58"
+    },
+    {
+      "source": "04_freezer_product_model.png",
+      "source_sha256": "f5d1d68d3244ceef90fa62032a2b385cdc9b4fb4001fca57f869d070b3e02085",
+      "file": "04_freezer_product_model/02_cabinet_airflow_section.png",
+      "bbox": [
+        987,
+        54,
+        1530,
+        407
+      ],
+      "size_px": [
+        543,
+        353
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "78f4d7a4a49e293412bf5eaaa0462bc2d57a73501beb9db1ed0889a3b08a355d"
+    },
+    {
+      "source": "04_freezer_product_model.png",
+      "source_sha256": "f5d1d68d3244ceef90fa62032a2b385cdc9b4fb4001fca57f869d070b3e02085",
+      "file": "04_freezer_product_model/03_product_core_heat_transfer.png",
+      "bbox": [
+        987,
+        413,
+        1530,
+        673
+      ],
+      "size_px": [
+        543,
+        260
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "e31af39c39ed03a6eab149cc9309f88a186044897102371ef7fc8c9092f0c5fc"
+    },
+    {
+      "source": "04_freezer_product_model.png",
+      "source_sha256": "f5d1d68d3244ceef90fa62032a2b385cdc9b4fb4001fca57f869d070b3e02085",
+      "file": "04_freezer_product_model/04_loading_recovery_chart.png",
+      "bbox": [
+        987,
+        680,
+        1530,
+        906
+      ],
+      "size_px": [
+        543,
+        226
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "7c41125aac406401b6cad4313afe778cbef8528e6c922ffd99800ead8df91f36"
+    },
+    {
+      "source": "04_freezer_product_model.png",
+      "source_sha256": "f5d1d68d3244ceef90fa62032a2b385cdc9b4fb4001fca57f869d070b3e02085",
+      "file": "04_freezer_product_model/05_refrigeration_circuit.png",
+      "bbox": [
+        6,
+        414,
+        213,
+        667
+      ],
+      "size_px": [
+        207,
+        253
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "9ca8724184a8079ae226f89a53215d12abd1099645a6a34ac1058eeb8aacf496"
+    },
+    {
+      "source": "04_freezer_product_model.png",
+      "source_sha256": "f5d1d68d3244ceef90fa62032a2b385cdc9b4fb4001fca57f869d070b3e02085",
+      "file": "04_freezer_product_model/06_airflow_and_heat_legend.png",
+      "bbox": [
+        8,
+        125,
+        209,
+        397
+      ],
+      "size_px": [
+        201,
+        272
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "29ea7cbf97c15b6f71b0d71bf88f187bae506cbee6016f95d6573fa8ef0ce3eb"
+    },
+    {
+      "source": "04_freezer_product_model.png",
+      "source_sha256": "f5d1d68d3244ceef90fa62032a2b385cdc9b4fb4001fca57f869d070b3e02085",
+      "file": "04_freezer_product_model/07_useful_service_model_chain.png",
+      "bbox": [
+        999,
+        912,
+        1521,
+        954
+      ],
+      "size_px": [
+        522,
+        42
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "784effa130ae97c4f751eb9adb3fb64c2a8a526a41f9c8f287650f66b0444827"
+    },
+    {
+      "source": "05_predictive_cooling.png",
+      "source_sha256": "3e97377c69a109fcc36de9a0902671cd826e774f6bf1c8e4b27bdb97fb70c32a",
+      "file": "05_predictive_cooling/01_forecast_station.png",
+      "bbox": [
+        0,
+        89,
+        769,
+        429
+      ],
+      "size_px": [
+        769,
+        340
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "36b0a8a2d74545aa7d908a54a21d143560c728b02fe70c4f70796f5e6d771e26"
+    },
+    {
+      "source": "05_predictive_cooling.png",
+      "source_sha256": "3e97377c69a109fcc36de9a0902671cd826e774f6bf1c8e4b27bdb97fb70c32a",
+      "file": "05_predictive_cooling/02_precooling_station.png",
+      "bbox": [
+        776,
+        89,
+        1536,
+        429
+      ],
+      "size_px": [
+        760,
+        340
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "0e986301426a6db896bdb0f4dd17b185a6b4668070138e6df76326638c55575c"
+    },
+    {
+      "source": "05_predictive_cooling.png",
+      "source_sha256": "3e97377c69a109fcc36de9a0902671cd826e774f6bf1c8e4b27bdb97fb70c32a",
+      "file": "05_predictive_cooling/03_arrival_surge_station.png",
+      "bbox": [
+        0,
+        435,
+        769,
+        732
+      ],
+      "size_px": [
+        769,
+        297
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "59d9e342eb95d3330ee0572abac1e03da19b67f969a5a3c3f10341fb9e925e07"
+    },
+    {
+      "source": "05_predictive_cooling.png",
+      "source_sha256": "3e97377c69a109fcc36de9a0902671cd826e774f6bf1c8e4b27bdb97fb70c32a",
+      "file": "05_predictive_cooling/04_recovery_station.png",
+      "bbox": [
+        776,
+        435,
+        1536,
+        732
+      ],
+      "size_px": [
+        760,
+        297
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "2e9bc06b37c9d094368b84b2c2ea00e914ec358d044ed8b32e0310d02e34efc2"
+    },
+    {
+      "source": "05_predictive_cooling.png",
+      "source_sha256": "3e97377c69a109fcc36de9a0902671cd826e774f6bf1c8e4b27bdb97fb70c32a",
+      "file": "05_predictive_cooling/05_synchronized_control_signals.png",
+      "bbox": [
+        8,
+        739,
+        1079,
+        989
+      ],
+      "size_px": [
+        1071,
+        250
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "d5c8308f51d969a9b31b0aa46379bf51f4abface76906b60de2bddc399c7b77a"
+    },
+    {
+      "source": "05_predictive_cooling.png",
+      "source_sha256": "3e97377c69a109fcc36de9a0902671cd826e774f6bf1c8e4b27bdb97fb70c32a",
+      "file": "05_predictive_cooling/06_fields_and_signals_legend.png",
+      "bbox": [
+        1096,
+        737,
+        1528,
+        904
+      ],
+      "size_px": [
+        432,
+        167
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "251bbac360f31c660e63470af9ceba829c1d32b5ec47cf29c5285a70fede4500"
+    },
+    {
+      "source": "05_predictive_cooling.png",
+      "source_sha256": "3e97377c69a109fcc36de9a0902671cd826e774f6bf1c8e4b27bdb97fb70c32a",
+      "file": "05_predictive_cooling/07_predictive_control_loop.png",
+      "bbox": [
+        1096,
+        908,
+        1528,
+        991
+      ],
+      "size_px": [
+        432,
+        83
+      ],
+      "cleared_non_panel_rects": [],
+      "sha256": "3683ef6f015cc15898b551c0091b8158936e411cb806b5bb5316f463c920ec32"
+    }
+  ]
+}

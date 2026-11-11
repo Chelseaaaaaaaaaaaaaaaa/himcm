@@ -1,0 +1,77 @@
+{
+  "status": "illustrative assumptions; conditional rankings, not field measurements",
+  "electrical_power_unit_interpretation": "PDF table kW/hr interpreted as constant rated electrical kW; electrical energy = rated kW \u00d7 operating hours, in kWh",
+  "prompt_inputs": {
+    "A": {
+      "rated_power_kw": 0.25,
+      "maximum_perceived_drop_c": 3.0
+    },
+    "B": {
+      "rated_power_kw": 1.2,
+      "maximum_air_drop_c": 5.0
+    },
+    "C": {
+      "rated_power_kw": 2.5,
+      "maximum_air_drop_c": 8.0
+    }
+  },
+  "scenario_assumptions": {
+    "air_temperature_c": [
+      32.0,
+      33.0,
+      34.0
+    ],
+    "relative_humidity_scenarios_pct": [
+      35.0,
+      55.0,
+      75.0
+    ],
+    "people_present_each_period": [
+      20.0,
+      25.0,
+      15.0
+    ],
+    "period_duration_h": [
+      0.25,
+      0.5,
+      0.25
+    ],
+    "shelter_area_m2": 30.0,
+    "device_footprints_m2": {
+      "Off": 0.0,
+      "A": 12.0,
+      "B": 24.0,
+      "C": 48.0
+    },
+    "device_local_speed_m_s": {
+      "Off": 0.2,
+      "A": 1.2,
+      "B": 0.6,
+      "C": 0.6
+    },
+    "mean_radiant_temperature_c": 35.0,
+    "target_set_c": 26.0,
+    "pressure_pa": 101325.0,
+    "met": 1.2,
+    "clo": 0.5,
+    "evaporative_effectiveness": 0.75,
+    "ring_areas_m2": [
+      12.0,
+      12.0,
+      6.0
+    ],
+    "inner_ring_density_scenarios": {
+      "deviated": 0.5,
+      "uniform": 1.0,
+      "concentrated": 2.0
+    }
+  },
+  "service_metric": "positive reduction of same-time SET deficit, capped at the target; person\u00b7\u00b0C\u00b7h divided by electrical kWh",
+  "fan_limit": "assessed SET = max(raw SET, baseline SET\u22123\u00b0C); raw prediction remains diagnostic",
+  "limits": [
+    "Supply conditions assumed throughout each footprint; outdoor dilution not resolved, so local cooling is optimistic.",
+    "SET is a comparative comfort proxy; target does not establish heat safety.",
+    "B/C water use unknown because shelter-device airflow is not supplied.",
+    "Each RH comparison uses the same SET-valid periods; excluded passenger-hours are reported."
+  ]
+}

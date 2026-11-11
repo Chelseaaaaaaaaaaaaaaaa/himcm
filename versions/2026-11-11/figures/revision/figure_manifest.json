@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "renderer": "shared competition figure design",
+  "numerical_csv_outputs_unchanged": true,
+  "source_csv_sha256": {
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/model/all_candidates.csv": "e7d6b6e4b9db9674e36bc890bd37d8c8268eb4bf4288d25d7c457117c2ee7fe9",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/model/epsilon_energy_sweep.csv": "a54251ae9204aaaa4b5f80aaa8d45d0df6b0b70e82bbf92e8f0b917544864f26",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/model/pareto_policies.csv": "8d21d72f3aa6395d0aba4f307f8b7d49f10debe25a787a1befffbc219ed17140",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/model/sensitivity_results.csv": "2cbbc90a46b783914f47d6475ce39e63b9db6ceacff9a900106570d9c03d9ff9",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/baseline_reconciliation.csv": "febef823df791c2e76c97a11f28d6a88946cc7b924b2464dd1d5ee25dd98ae24",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q1_evidence.csv": "1c22d5f9197376ed5f813850976cde25356a364da5fdf6c386a0504717a07f69",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q1_freezers.csv": "7d40dc30f97c63e7aa225fbe8237876b7cb50e951fad2536f7df8803b82dd399",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q1_metrics.csv": "516fc666a4b9ab3d503b75b1d8a7517648d2fac2b78e49fdc39d035d36ea0434",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2a_devices.csv": "ebacda3041974754d8228f5259ddf2f8bae2fced218aae7c7f9f65aaa288e67f",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2a_queue_sensitivity.csv": "e88d10c96daa0d48a60e1cc7896cdf54dba96204cbff700b34dff7b63f694e50",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_convergence.csv": "bb9eb0ba7e40ed851e8bcc54ee742652139602db67fb9c5e12072358914f6f05",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_decision_comparison.csv": "38b5fb0ee6c9b35869b2847696ad6664efcf2d6ddc9b06beea41ba7e2bb5c529",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_sensitivity.csv": "d005bf194fadd382a15a99779779df2f8b6f5862a0fb51c5c07443417367e19c",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_summary.csv": "2cacce8191d10395a412b6ba9e29be17ef4edfa7272645e66cea27787ad92e89",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_zones.csv": "d99bc2b4bf8633eaceed14ad1e3a44b28ae48ccbdd5e28ea58086a858809ab0d",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q3_q4_reconciliation.csv": "e67a24504700f483735ceb03f6d943a47aa2b1a1b05bf87f18a9f5782c1edad6",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q3_scale.csv": "573688032b3633923fdfdec04e8024dc539532ca411c24bf284b3809b3f31326",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q3_scale_exchange.csv": "678f5df9b96654ecdb80743f8859b94078e54f0418f161d04bf652db3f80665c",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q3_venue_inputs.csv": "9814344f1f61dde81f46aac1e52172e1180192a5ded72e87d21b6b457ff36838",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q3_venues.csv": "70d0ae540689427697a07e8867a22e59973f7f4703383da6f7f888f635a0b9e7",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q3_weather_swap.csv": "f38f7faf093fcfff17c0954df730c79ec2b0058c4a43eb9d2b354a6679609b50",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q3_zone_ledger.csv": "9aac668a46dedb21373de3b420179eaf4d14dae16e33ea7922d3a0a96150db0e",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_assumptions.csv": "b3aac5d01d0592481b6e34bc8544f85666f685959c627a693412d1c04ae6b332",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_cost_sensitivity.csv": "5f58ffde5a489c398bb2ec189605a4d81d000e8c1bc7cc9bfa3a69b86c542964",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_coverage_sweep.csv": "17b214734a3e03e053d4d939860017c6135a69f7d81b1797923ac19778991785",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_epsilon_sweep.csv": "9110c3d86361d3d0adc3a7215f3775933cd5fd4ccd52b1fd9b6fe33b1e7fb99f",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_heat_sensitivity.csv": "e1ee65bde3cefad86c930780e10c7f36fa6ee4396aed195a2d5463ed166e8266",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_hot_replay.csv": "ca424a537c0f418778db4262f8ac535638d14d941066b8366408307d2549373d",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_hot_replay_zones.csv": "116117fd058d5f3f3274e18dc8784980c15349c6fb6a32eb7a1706044cd97fca",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_matched_requirements.csv": "a4eb74a1f31259c520c7525cec6a5f4f534d39c89fadcac5c3ef5b637094c800",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_matched_zone_gaps.csv": "668a684ac158a660d2861fbc088b645afb1ce64e92c368a71a81b0f1c2a3c4da",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_policies.csv": "afa0bb96310800316c65bce8aee6ba727a39f773645f9768272e676bbb3d39bb",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_preference_sensitivity.csv": "287633e73f0166d5da3724ff050e787ea85fdfdc28f6a36db41766f8f18b6e14",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_zone_ledger.csv": "9c820c5ba8d312afbb8eedfe228cbf204035480671a11ccbce0d9224ea9f4023",
+    "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q5_evidence.csv": "107487d81a5aa109d2c4f3b62f425ba7d40cb5b9d7112847c547e2cbf239426f"
+  },
+  "reference_calculation": "Q2b whole-station steady B reference only; no result files written by figure refresh",
+  "figures": [
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q2a_devices.png",
+      "format": "png",
+      "sha256": "8e9b53f95574f093b2d72fc4933ba97f0f9822c466208d0348b3ca33fe8d198a",
+      "bytes": 913112,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2a_devices.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2a_queue_sensitivity.csv"
+      ],
+      "width_px": 6820,
+      "height_px": 4184
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q2a_devices.svg",
+      "format": "svg",
+      "sha256": "64ae487c55a18b8f9fe92f8d605c31008566b0aff0fdc56df69550e04b1fb904",
+      "bytes": 150576,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2a_devices.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2a_queue_sensitivity.csv"
+      ],
+      "width": "1091.414594pt",
+      "height": "669.390144pt",
+      "view_box": "0 0 1091.414594 669.390144"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q2b_sensitivity.png",
+      "format": "png",
+      "sha256": "0ef645d9f3b49a0429e39c4aebb690688fc294a067282335188a3d1e3da49ab4",
+      "bytes": 249125,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_sensitivity.csv"
+      ],
+      "width_px": 3941,
+      "height_px": 1967
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q2b_sensitivity.svg",
+      "format": "svg",
+      "sha256": "e50160952bbd90fe87bc091e7cddff203eafa3ab749ab3959457c5b99f12d289",
+      "bytes": 65866,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_sensitivity.csv"
+      ],
+      "width": "630.569562pt",
+      "height": "314.84575pt",
+      "view_box": "0 0 630.569562 314.84575"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q2b_station.png",
+      "format": "png",
+      "sha256": "d5f38ab72c57337573373e2b900aad2b7d747b70283e649c0f5e43afd399d768",
+      "bytes": 903231,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_zones.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_summary.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_decision_comparison.csv"
+      ],
+      "width_px": 6002,
+      "height_px": 4438
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q2b_station.svg",
+      "format": "svg",
+      "sha256": "5185ff10a90bdce54114616684fc13721aa7b30f5d3221a2a12ebdb0611840e6",
+      "bytes": 161859,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_zones.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_summary.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_decision_comparison.csv"
+      ],
+      "width": "960.535325pt",
+      "height": "710.164547pt",
+      "view_box": "0 0 960.535325 710.164547"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q3_compare.png",
+      "format": "png",
+      "sha256": "3aa02f82ce18c22316d8468a4daa1af554a0de9a70871c5c755376544850e5a0",
+      "bytes": 266204,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q3_weather_swap.csv"
+      ],
+      "width_px": 4211,
+      "height_px": 2052
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q3_compare.svg",
+      "format": "svg",
+      "sha256": "b36f343a6faa312b9d35d2395e2a162deb0cdbf0f7b1e5cb7d30d67ddece3768",
+      "bytes": 76297,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q3_weather_swap.csv"
+      ],
+      "width": "673.833562pt",
+      "height": "328.32pt",
+      "view_box": "0 0 673.833562 328.32"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q3_scale.png",
+      "format": "png",
+      "sha256": "efc273c1e4257d8ef0d55846c1a6b86719f327079d09c906e1af60a92140d191",
+      "bytes": 783489,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q3_scale_exchange.csv"
+      ],
+      "width_px": 4261,
+      "height_px": 3182
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q3_scale.svg",
+      "format": "svg",
+      "sha256": "201767ddb75283ed81cad520cab15163fe6caeb12fd44e4dbe8c6e6fc5c57cf4",
+      "bytes": 131092,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q3_scale_exchange.csv"
+      ],
+      "width": "682.004516pt",
+      "height": "509.18455pt",
+      "view_box": "0 0 682.004516 509.18455"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q4_cost_sensitivity.png",
+      "format": "png",
+      "sha256": "5fbbecc4a7e9b9338429ed7363443d8808f47ed70a97e97a0de69cb499c456b3",
+      "bytes": 292701,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_cost_sensitivity.csv"
+      ],
+      "width_px": 4037,
+      "height_px": 2132
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q4_cost_sensitivity.svg",
+      "format": "svg",
+      "sha256": "70daca75768179e0e791c9812507bc80d69b26fcafcfc3b78886866140479d75",
+      "bytes": 78500,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_cost_sensitivity.csv"
+      ],
+      "width": "646.065318pt",
+      "height": "341.20135pt",
+      "view_box": "0 0 646.065318 341.20135"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q4_heat_sensitivity.png",
+      "format": "png",
+      "sha256": "00a171541d26e7ee2d0f805d23c80e6103f41146577ce03f187a3a9dd60a7f09",
+      "bytes": 342428,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_hot_replay.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_heat_sensitivity.csv"
+      ],
+      "width_px": 4056,
+      "height_px": 2758
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q4_heat_sensitivity.svg",
+      "format": "svg",
+      "sha256": "b912ffc30e77cef2e62bdca0b17a973bc7ae08a26be6f2c0e26569416062cb95",
+      "bytes": 90767,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_hot_replay.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_heat_sensitivity.csv"
+      ],
+      "width": "649.045023pt",
+      "height": "441.45415pt",
+      "view_box": "0 0 649.045023 441.45415"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q4_pareto_curve.png",
+      "format": "png",
+      "sha256": "d9707c867661473c4d7670023d43a8cfb2394ff9db7795a9ce5cf6246e18f661",
+      "bytes": 293984,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_epsilon_sweep.csv"
+      ],
+      "width_px": 5230,
+      "height_px": 2112
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q4_pareto_curve.svg",
+      "format": "svg",
+      "sha256": "4046a25371112c2c555c2c8728e5572143e6dc84fc54bca5b4ab4ae6e83154c5",
+      "bytes": 79430,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_epsilon_sweep.csv"
+      ],
+      "width": "836.958469pt",
+      "height": "338.044pt",
+      "view_box": "0 0 836.958469 338.044"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q4_preference_sensitivity.png",
+      "format": "png",
+      "sha256": "c5c88797680b1377c0e509470cc852ebd627896c2949e070226d423ae9655599",
+      "bytes": 313527,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_preference_sensitivity.csv"
+      ],
+      "width_px": 4196,
+      "height_px": 2121
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q4_preference_sensitivity.svg",
+      "format": "svg",
+      "sha256": "76cae7fb80d5554d428ed8c2e0dd896fa818470949fdde1598b3cf70e147a8b5",
+      "bytes": 76487,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_preference_sensitivity.csv"
+      ],
+      "width": "671.526352pt",
+      "height": "339.444pt",
+      "view_box": "0 0 671.526352 339.444"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q4_schedule.png",
+      "format": "png",
+      "sha256": "57f70f04aebea051f3f331e15f53fa44ef45a864ab0b58a7774a9f4e0d8462fa",
+      "bytes": 1201449,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_hot_replay_zones.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_hot_replay.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_policies.csv"
+      ],
+      "width_px": 5407,
+      "height_px": 4286
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q4_schedule.svg",
+      "format": "svg",
+      "sha256": "6659505b4cf24c4648ae4341a54866c3f6ad2583ac77af3b18c5decd21a6dcc1",
+      "bytes": 546451,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_hot_replay_zones.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_hot_replay.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_policies.csv"
+      ],
+      "width": "865.152pt",
+      "height": "685.91575pt",
+      "view_box": "0 0 865.152 685.91575"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q4_tradeoff.png",
+      "format": "png",
+      "sha256": "0faa9a15b59a21caf1783c548a9120d7d66a41149c83bd8185f138965998e4b0",
+      "bytes": 618761,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_policies.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_matched_requirements.csv"
+      ],
+      "width_px": 5634,
+      "height_px": 3907
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q4_tradeoff.svg",
+      "format": "svg",
+      "sha256": "60ced64090bd58e4a37bec72f35d9f438f66c699364b1e0b5b856167b9851a6a",
+      "bytes": 185470,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_policies.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_matched_requirements.csv"
+      ],
+      "width": "901.5085pt",
+      "height": "625.29895pt",
+      "view_box": "0 0 901.5085 625.29895"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q5_per_kwh.png",
+      "format": "png",
+      "sha256": "0a0bddad8612346c51d9ea423e8c75e0b2e7c97736e6668b2092b6e2686231a3",
+      "bytes": 409187,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_hot_replay.csv"
+      ],
+      "width_px": 5135,
+      "height_px": 2414
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/revision/q5_per_kwh.svg",
+      "format": "svg",
+      "sha256": "0960ae0c11d989474ca55ac2571f79bb90c5a39f8c9264a2020971aca54e4ee5",
+      "bytes": 82822,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_hot_replay.csv"
+      ],
+      "width": "821.820391pt",
+      "height": "386.318156pt",
+      "view_box": "0 0 821.820391 386.318156"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/comparison.png",
+      "format": "png",
+      "sha256": "3aa02f82ce18c22316d8468a4daa1af554a0de9a70871c5c755376544850e5a0",
+      "bytes": 266204,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q3_weather_swap.csv"
+      ],
+      "width_px": 4211,
+      "height_px": 2052,
+      "canonical_figure": "q3_compare"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/comparison.svg",
+      "format": "svg",
+      "sha256": "b36f343a6faa312b9d35d2395e2a162deb0cdbf0f7b1e5cb7d30d67ddece3768",
+      "bytes": 76297,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q3_weather_swap.csv"
+      ],
+      "width": "673.833562pt",
+      "height": "328.32pt",
+      "view_box": "0 0 673.833562 328.32",
+      "canonical_figure": "q3_compare"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/cost_sensitivity.png",
+      "format": "png",
+      "sha256": "5fbbecc4a7e9b9338429ed7363443d8808f47ed70a97e97a0de69cb499c456b3",
+      "bytes": 292701,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_cost_sensitivity.csv"
+      ],
+      "width_px": 4037,
+      "height_px": 2132,
+      "canonical_figure": "q4_cost_sensitivity"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/cost_sensitivity.svg",
+      "format": "svg",
+      "sha256": "70daca75768179e0e791c9812507bc80d69b26fcafcfc3b78886866140479d75",
+      "bytes": 78500,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_cost_sensitivity.csv"
+      ],
+      "width": "646.065318pt",
+      "height": "341.20135pt",
+      "view_box": "0 0 646.065318 341.20135",
+      "canonical_figure": "q4_cost_sensitivity"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/epsilon_tradeoff.png",
+      "format": "png",
+      "sha256": "d9707c867661473c4d7670023d43a8cfb2394ff9db7795a9ce5cf6246e18f661",
+      "bytes": 293984,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_epsilon_sweep.csv"
+      ],
+      "width_px": 5230,
+      "height_px": 2112,
+      "canonical_figure": "q4_pareto_curve"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/epsilon_tradeoff.svg",
+      "format": "svg",
+      "sha256": "4046a25371112c2c555c2c8728e5572143e6dc84fc54bca5b4ab4ae6e83154c5",
+      "bytes": 79430,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_epsilon_sweep.csv"
+      ],
+      "width": "836.958469pt",
+      "height": "338.044pt",
+      "view_box": "0 0 836.958469 338.044",
+      "canonical_figure": "q4_pareto_curve"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/pareto_frontier.png",
+      "format": "png",
+      "sha256": "0faa9a15b59a21caf1783c548a9120d7d66a41149c83bd8185f138965998e4b0",
+      "bytes": 618761,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_policies.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_matched_requirements.csv"
+      ],
+      "width_px": 5634,
+      "height_px": 3907,
+      "canonical_figure": "q4_tradeoff"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/pareto_frontier.svg",
+      "format": "svg",
+      "sha256": "60ced64090bd58e4a37bec72f35d9f438f66c699364b1e0b5b856167b9851a6a",
+      "bytes": 185470,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_policies.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_matched_requirements.csv"
+      ],
+      "width": "901.5085pt",
+      "height": "625.29895pt",
+      "view_box": "0 0 901.5085 625.29895",
+      "canonical_figure": "q4_tradeoff"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/sensitivity.png",
+      "format": "png",
+      "sha256": "0ef645d9f3b49a0429e39c4aebb690688fc294a067282335188a3d1e3da49ab4",
+      "bytes": 249125,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_sensitivity.csv"
+      ],
+      "width_px": 3941,
+      "height_px": 1967,
+      "canonical_figure": "q2b_sensitivity"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/sensitivity.svg",
+      "format": "svg",
+      "sha256": "e50160952bbd90fe87bc091e7cddff203eafa3ab749ab3959457c5b99f12d289",
+      "bytes": 65866,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q2b_sensitivity.csv"
+      ],
+      "width": "630.569562pt",
+      "height": "314.84575pt",
+      "view_box": "0 0 630.569562 314.84575",
+      "canonical_figure": "q2b_sensitivity"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/sensitivity1.png",
+      "format": "png",
+      "sha256": "c5c88797680b1377c0e509470cc852ebd627896c2949e070226d423ae9655599",
+      "bytes": 313527,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_preference_sensitivity.csv"
+      ],
+      "width_px": 4196,
+      "height_px": 2121,
+      "canonical_figure": "q4_preference_sensitivity"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/sensitivity1.svg",
+      "format": "svg",
+      "sha256": "76cae7fb80d5554d428ed8c2e0dd896fa818470949fdde1598b3cf70e147a8b5",
+      "bytes": 76487,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_preference_sensitivity.csv"
+      ],
+      "width": "671.526352pt",
+      "height": "339.444pt",
+      "view_box": "0 0 671.526352 339.444",
+      "canonical_figure": "q4_preference_sensitivity"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/sensitivity2.png",
+      "format": "png",
+      "sha256": "00a171541d26e7ee2d0f805d23c80e6103f41146577ce03f187a3a9dd60a7f09",
+      "bytes": 342428,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_hot_replay.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_heat_sensitivity.csv"
+      ],
+      "width_px": 4056,
+      "height_px": 2758,
+      "canonical_figure": "q4_heat_sensitivity"
+    },
+    {
+      "file": "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/figures/sensitivity2.svg",
+      "format": "svg",
+      "sha256": "b912ffc30e77cef2e62bdca0b17a973bc7ae08a26be6f2c0e26569416062cb95",
+      "bytes": 90767,
+      "source_outputs": [
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_hot_replay.csv",
+        "/Users/xujunhua/.codex/.chatgpt-projects/g-p-6aae00344d788191a546dc9b521084f2/himcm/versions/2026-11-11/results/revision/q4_heat_sensitivity.csv"
+      ],
+      "width": "649.045023pt",
+      "height": "441.45415pt",
+      "view_box": "0 0 649.045023 441.45415",
+      "canonical_figure": "q4_heat_sensitivity"
+    }
+  ]
+}

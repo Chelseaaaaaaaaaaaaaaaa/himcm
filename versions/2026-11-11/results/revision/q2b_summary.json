@@ -1,0 +1,396 @@
+{
+  "status": "illustrative scenario results; not calibrated or externally validated",
+  "assumption_source": "Historical local Q2 examples, consolidated in q2_revision.py; no independent site observations used.",
+  "electrical_power_unit_interpretation": "PDF table kW/hr interpreted as constant rated electrical kW; electrical energy = rated kW \u00d7 operating hours, in kWh",
+  "prompt_inputs": {
+    "A": {
+      "electrical_power_kw": 0.25,
+      "maximum_perceived_drop_c": 3.0
+    },
+    "B": {
+      "electrical_power_kw": 1.2,
+      "maximum_air_temperature_drop_c": 5.0
+    },
+    "C": {
+      "electrical_power_kw": 2.5,
+      "maximum_air_temperature_drop_c": 8.0
+    }
+  },
+  "comfort_metric": "SET is a comparative proxy; 26\u00b0C target is an assumption and does not certify heat safety.",
+  "fan_assessment": "raw SET remains diagnostic; assessed SET is max(raw SET, same-time baseline SET minus 3\u00b0C), used consistently for service, residual and hotspots",
+  "q2a_to_q2b_revision": {
+    "q2a": "local device footprints, shared outdoor baseline and explicit queue-position sensitivity",
+    "q2b": "three-zone heat/moisture transport, outdoor leakage, internal heat, supply displacement, continuous state and finite-duration device schedule",
+    "reason": "a semi-open station cannot be represented solely by a shelter footprint: thermal storage, transport and uncovered waiting zones change exposure",
+    "assessment": "whole-station steady, zoned steady and zoned dynamic results compared on the same one-hour attendance/weather schedule; Euler balance and refinement checks are internal numerical validation"
+  },
+  "q2a": {
+    "weather_temperature_c": [
+      32.0,
+      33.0,
+      34.0
+    ],
+    "relative_humidity_levels_pct": [
+      35.0,
+      55.0,
+      75.0
+    ],
+    "occupants": [
+      20.0,
+      25.0,
+      15.0
+    ],
+    "period_duration_h": [
+      0.25,
+      0.5,
+      0.25
+    ],
+    "area_m2": 30.0,
+    "queue_position_scenarios": {
+      "concentric_ring_areas_m2": [
+        12.0,
+        12.0,
+        6.0
+      ],
+      "inner_density_weights": {
+        "deviated": 0.5,
+        "uniform": 1.0,
+        "concentrated": 2.0
+      },
+      "total_occupants_conserved": true
+    },
+    "evaporative_supply_rule": "75% effectiveness toward outdoor wet bulb, capped at 5\u00b0C for B and 8\u00b0C for C.",
+    "radiant_temperature_c": 35.0,
+    "target_set_c": 26.0,
+    "fan_speed_m_s": 1.2,
+    "device_footprints_m2": {
+      "Off": 0.0,
+      "A": 12.0,
+      "B": 24.0,
+      "C": 48.0
+    },
+    "outdoor_dilution": "not resolved; cooled supply conditions assumed throughout each device footprint; optimistic local-exposure bound",
+    "matched_window_rule": "Per RH, retain the same periods only if Off and every device SET is within the model domain and RH is physical.",
+    "unknown_hours_note": "Unknown passenger-hours are excluded from matched G/residual calculations and reported per strategy plus as the shared exclusion.",
+    "water_use_note": "B/C evaporation-water rates are not supplied; water consumption is unknown."
+  },
+  "q2b": {
+    "zone_names": [
+      "Entrance",
+      "Central waiting",
+      "Platform edge"
+    ],
+    "zone_area_m2": [
+      30.0,
+      60.0,
+      30.0
+    ],
+    "total_area_m2": 120.0,
+    "zone_volume_m3": [
+      90.0,
+      180.0,
+      90.0
+    ],
+    "period_duration_h": [
+      0.25,
+      0.5,
+      0.25
+    ],
+    "device_schedule": "Off for 0\u201315 min, on for 15\u201345 min, off for 45\u201360 min; Off baseline remains off throughout.",
+    "steady_layers": [
+      "whole_station_steady",
+      "zoned_steady"
+    ],
+    "dynamic_layer": "three-zone explicit Euler; 10 s base output; 5 s and 2.5 s refinement checks",
+    "device_off_carryover": "Active-on G and post-shutoff carryover G are separated; B/C retain environmental state after supply stops.",
+    "comparison_support_basis": "full shared 15/30/15-min window; 21.25 passenger-hours; all model/device SET valid",
+    "diagnostic_improvement_threshold_c": 0.5,
+    "field_measurements": "unknown; all outputs are illustrative scenarios, not station observations",
+    "occupant_moisture": "omitted, matching the original local Q2b example",
+    "effective_heat_capacity": "air-only; building thermal mass omitted, so transients are illustrative",
+    "fan_motor_heat": "omitted from station sensible balance; fan changes local airspeed only",
+    "modeled_evaporation": "estimated dry-air supply times positive humidity-ratio lift times operating seconds; kg approximated as L; assumes water density 1 kg/L",
+    "water_use_note": "purchased makeup water unknown; evaporation estimate excludes bleed, drift, leaks and treatment losses",
+    "energy_ledger": "device_energy_increment_kWh recorded only in central installation-zone row; sum across zones counts electricity once",
+    "condensation": "not modeled; supersaturated RH is flagged as physically invalid and becomes unknown for SET evaluation",
+    "unknown_hours_note": "SET-invalid passenger-hours are excluded from matched model comparisons and reported by device and as shared exclusions.",
+    "explicit_stability_indicator_max": 0.09535380310728224,
+    "explicit_stability_indicator_limit": 0.2,
+    "max_discrete_heat_balance_residual_w": 3.0871660783304833e-10,
+    "max_discrete_moisture_balance_residual_kg_s": 1.4988078595075394e-16,
+    "max_symmetric_interzone_heat_sum_w": 0.0,
+    "max_symmetric_interzone_moisture_sum_kg_s": 0.0,
+    "all_convergence_tolerance_pairs_pass": true
+  },
+  "checks": {
+    "q2a_off_zero_G_and_energy": true,
+    "q2a_shared_matched_window": true,
+    "q2a_fan_actual_G_ge_credited_G": true,
+    "q2a_queue_occupants_conserved": true,
+    "q2a_uniform_queue_reproduces_baseline": true,
+    "q2b_off_zero_G_and_energy_for_each_model": true,
+    "q2b_decision_rows_use_common_window_or_flag_unknown": true,
+    "q2b_fan_air_state_matches_off": true,
+    "q2b_euler_balance_residuals_within_tolerance": true,
+    "q2b_symmetric_interzone_exchange_cancels": true,
+    "q2b_explicit_stability_indicator_max_0p2": true,
+    "q2b_dynamic_steps_s": [
+      10.0,
+      5.0,
+      2.5
+    ],
+    "q2b_geometry_area_m2": 120.0
+  },
+  "convergence": [
+    {
+      "device": "Off",
+      "coarse_step_s": 10.0,
+      "fine_step_s": 5.0,
+      "max_abs_mean_temperature_change_c": 0.008310504168242971,
+      "max_abs_mean_RH_change_percentage_points": 0.012883577566014992,
+      "G_total_coarse_person_C_h": 0.0,
+      "G_total_fine_person_C_h": 0.0,
+      "G_total_relative_change_pct": 0.0,
+      "max_explicit_stability_number_coarse": 0.09535380310728224,
+      "max_explicit_stability_number_fine": 0.04767690155364112,
+      "pass_T_0p1C": true,
+      "pass_RH_1pp": true,
+      "pass_G_1pct": true,
+      "pass_all_tolerances": true
+    },
+    {
+      "device": "A",
+      "coarse_step_s": 10.0,
+      "fine_step_s": 5.0,
+      "max_abs_mean_temperature_change_c": 0.008310504168242971,
+      "max_abs_mean_RH_change_percentage_points": 0.012883577566014992,
+      "G_total_coarse_person_C_h": 3.75,
+      "G_total_fine_person_C_h": 3.75,
+      "G_total_relative_change_pct": 0.0,
+      "max_explicit_stability_number_coarse": 0.09535380310728224,
+      "max_explicit_stability_number_fine": 0.04767690155364112,
+      "pass_T_0p1C": true,
+      "pass_RH_1pp": true,
+      "pass_G_1pct": true,
+      "pass_all_tolerances": true
+    },
+    {
+      "device": "B",
+      "coarse_step_s": 10.0,
+      "fine_step_s": 5.0,
+      "max_abs_mean_temperature_change_c": 0.009454960284038805,
+      "max_abs_mean_RH_change_percentage_points": 0.04959368272388076,
+      "G_total_coarse_person_C_h": 19.948989676665256,
+      "G_total_fine_person_C_h": 19.94274205456584,
+      "G_total_relative_change_pct": 0.031317987530584686,
+      "max_explicit_stability_number_coarse": 0.09535380310728224,
+      "max_explicit_stability_number_fine": 0.04767690155364112,
+      "pass_T_0p1C": true,
+      "pass_RH_1pp": true,
+      "pass_G_1pct": true,
+      "pass_all_tolerances": true
+    },
+    {
+      "device": "C",
+      "coarse_step_s": 10.0,
+      "fine_step_s": 5.0,
+      "max_abs_mean_temperature_change_c": 0.023264805227590557,
+      "max_abs_mean_RH_change_percentage_points": 0.13214397450243354,
+      "G_total_coarse_person_C_h": 23.71716352051288,
+      "G_total_fine_person_C_h": 23.706233183742366,
+      "G_total_relative_change_pct": 0.0460861888524747,
+      "max_explicit_stability_number_coarse": 0.09535380310728224,
+      "max_explicit_stability_number_fine": 0.04767690155364112,
+      "pass_T_0p1C": true,
+      "pass_RH_1pp": true,
+      "pass_G_1pct": true,
+      "pass_all_tolerances": true
+    },
+    {
+      "device": "Off",
+      "coarse_step_s": 5.0,
+      "fine_step_s": 2.5,
+      "max_abs_mean_temperature_change_c": 0.004088291133861333,
+      "max_abs_mean_RH_change_percentage_points": 0.006404829488666053,
+      "G_total_coarse_person_C_h": 0.0,
+      "G_total_fine_person_C_h": 0.0,
+      "G_total_relative_change_pct": 0.0,
+      "max_explicit_stability_number_coarse": 0.04767690155364112,
+      "max_explicit_stability_number_fine": 0.02383845077682056,
+      "pass_T_0p1C": true,
+      "pass_RH_1pp": true,
+      "pass_G_1pct": true,
+      "pass_all_tolerances": true
+    },
+    {
+      "device": "A",
+      "coarse_step_s": 5.0,
+      "fine_step_s": 2.5,
+      "max_abs_mean_temperature_change_c": 0.004088291133861333,
+      "max_abs_mean_RH_change_percentage_points": 0.006404829488666053,
+      "G_total_coarse_person_C_h": 3.75,
+      "G_total_fine_person_C_h": 3.75,
+      "G_total_relative_change_pct": 0.0,
+      "max_explicit_stability_number_coarse": 0.04767690155364112,
+      "max_explicit_stability_number_fine": 0.02383845077682056,
+      "pass_T_0p1C": true,
+      "pass_RH_1pp": true,
+      "pass_G_1pct": true,
+      "pass_all_tolerances": true
+    },
+    {
+      "device": "B",
+      "coarse_step_s": 5.0,
+      "fine_step_s": 2.5,
+      "max_abs_mean_temperature_change_c": 0.004624444025395746,
+      "max_abs_mean_RH_change_percentage_points": 0.024540457036593466,
+      "G_total_coarse_person_C_h": 19.94274205456584,
+      "G_total_fine_person_C_h": 19.93962026388229,
+      "G_total_relative_change_pct": 0.015653768549024876,
+      "max_explicit_stability_number_coarse": 0.04767690155364112,
+      "max_explicit_stability_number_fine": 0.02383845077682056,
+      "pass_T_0p1C": true,
+      "pass_RH_1pp": true,
+      "pass_G_1pct": true,
+      "pass_all_tolerances": true
+    },
+    {
+      "device": "C",
+      "coarse_step_s": 5.0,
+      "fine_step_s": 2.5,
+      "max_abs_mean_temperature_change_c": 0.011437525288755523,
+      "max_abs_mean_RH_change_percentage_points": 0.06503961165494587,
+      "G_total_coarse_person_C_h": 23.706233183742366,
+      "G_total_fine_person_C_h": 23.70076881297024,
+      "G_total_relative_change_pct": 0.023050354435368594,
+      "max_explicit_stability_number_coarse": 0.04767690155364112,
+      "max_explicit_stability_number_fine": 0.02383845077682056,
+      "pass_T_0p1C": true,
+      "pass_RH_1pp": true,
+      "pass_G_1pct": true,
+      "pass_all_tolerances": true
+    }
+  ],
+  "independent_halving_sensitivity": [
+    {
+      "perturbed_parameter": "outdoor_exchange",
+      "factor": 0.5,
+      "device": "Off",
+      "G_active_person_C_h": 0.0,
+      "G_afterglow_person_C_h": 0.0,
+      "G_total_person_C_h": 0.0,
+      "delta_G_total_person_C_h": 0.0,
+      "delta_G_total_pct": null,
+      "active_energy_kWh": 0.0,
+      "residual_deficit_person_C_h": 175.7947515369172,
+      "unknown_person_h": 0.0,
+      "max_temperature_c": 36.33146210371619,
+      "max_RH_pct": 54.93562864727992
+    },
+    {
+      "perturbed_parameter": "outdoor_exchange",
+      "factor": 0.5,
+      "device": "A",
+      "G_active_person_C_h": 3.7454986707583156,
+      "G_afterglow_person_C_h": 0.0,
+      "G_total_person_C_h": 3.7454986707583156,
+      "delta_G_total_person_C_h": -0.004501329241684449,
+      "delta_G_total_pct": -0.12003544644491863,
+      "active_energy_kWh": 0.125,
+      "residual_deficit_person_C_h": 172.0492528661589,
+      "unknown_person_h": 0.0,
+      "max_temperature_c": 36.33146210371619,
+      "max_RH_pct": 54.93562864727992
+    },
+    {
+      "perturbed_parameter": "outdoor_exchange",
+      "factor": 0.5,
+      "device": "B",
+      "G_active_person_C_h": 20.76874248244186,
+      "G_afterglow_person_C_h": 1.0075370789470155,
+      "G_total_person_C_h": 21.776279561388876,
+      "delta_G_total_person_C_h": 1.8272898847236192,
+      "delta_G_total_pct": 9.159811671370193,
+      "active_energy_kWh": 0.6,
+      "residual_deficit_person_C_h": 154.01847197552834,
+      "unknown_person_h": 0.0,
+      "max_temperature_c": 35.32734683436632,
+      "max_RH_pct": 62.393146918568085
+    },
+    {
+      "perturbed_parameter": "outdoor_exchange",
+      "factor": 0.5,
+      "device": "C",
+      "G_active_person_C_h": 24.990383552468757,
+      "G_afterglow_person_C_h": 1.421550564574655,
+      "G_total_person_C_h": 26.411934117043412,
+      "delta_G_total_person_C_h": 2.6947705965305317,
+      "delta_G_total_pct": 11.36211163784335,
+      "active_energy_kWh": 1.25,
+      "residual_deficit_person_C_h": 149.3828174198738,
+      "unknown_person_h": 0.0,
+      "max_temperature_c": 34.95311452892322,
+      "max_RH_pct": 71.04382496823943
+    },
+    {
+      "perturbed_parameter": "interzone_mixing",
+      "factor": 0.5,
+      "device": "Off",
+      "G_active_person_C_h": 0.0,
+      "G_afterglow_person_C_h": 0.0,
+      "G_total_person_C_h": 0.0,
+      "delta_G_total_person_C_h": 0.0,
+      "delta_G_total_pct": null,
+      "active_energy_kWh": 0.0,
+      "residual_deficit_person_C_h": 172.97511542189048,
+      "unknown_person_h": 0.0,
+      "max_temperature_c": 35.72653192851433,
+      "max_RH_pct": 54.93562864727992
+    },
+    {
+      "perturbed_parameter": "interzone_mixing",
+      "factor": 0.5,
+      "device": "A",
+      "G_active_person_C_h": 3.75,
+      "G_afterglow_person_C_h": 0.0,
+      "G_total_person_C_h": 3.75,
+      "delta_G_total_person_C_h": 0.0,
+      "delta_G_total_pct": 0.0,
+      "active_energy_kWh": 0.125,
+      "residual_deficit_person_C_h": 169.2251154218905,
+      "unknown_person_h": 0.0,
+      "max_temperature_c": 35.72653192851433,
+      "max_RH_pct": 54.93562864727992
+    },
+    {
+      "perturbed_parameter": "interzone_mixing",
+      "factor": 0.5,
+      "device": "B",
+      "G_active_person_C_h": 20.037264625895002,
+      "G_afterglow_person_C_h": 0.6640843246836159,
+      "G_total_person_C_h": 20.70134895057862,
+      "delta_G_total_person_C_h": 0.7523592739133633,
+      "delta_G_total_pct": 3.7714154255812438,
+      "active_energy_kWh": 0.6,
+      "residual_deficit_person_C_h": 152.2737664713119,
+      "unknown_person_h": 0.0,
+      "max_temperature_c": 35.09954394798212,
+      "max_RH_pct": 63.02603600236565
+    },
+    {
+      "perturbed_parameter": "interzone_mixing",
+      "factor": 0.5,
+      "device": "C",
+      "G_active_person_C_h": 23.70833662158656,
+      "G_afterglow_person_C_h": 0.9456619975754476,
+      "G_total_person_C_h": 24.65399861916201,
+      "delta_G_total_person_C_h": 0.9368350986491301,
+      "delta_G_total_pct": 3.9500301030469562,
+      "active_energy_kWh": 1.25,
+      "residual_deficit_person_C_h": 148.32111680272848,
+      "unknown_person_h": 0.0,
+      "max_temperature_c": 34.83324233647242,
+      "max_RH_pct": 71.31102789980817
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+device,coarse_step_s,fine_step_s,max_abs_mean_temperature_change_c,max_abs_mean_RH_change_percentage_points,G_total_coarse_person_C_h,G_total_fine_person_C_h,G_total_relative_change_pct,max_explicit_stability_number_coarse,max_explicit_stability_number_fine,pass_T_0p1C,pass_RH_1pp,pass_G_1pct,pass_all_tolerances
+Off,10,5,0.0083105042,0.012883578,0,0,0,0.095353803,0.047676902,True,True,True,True
+A,10,5,0.0083105042,0.012883578,3.75,3.75,0,0.095353803,0.047676902,True,True,True,True
+B,10,5,0.0094549603,0.049593683,19.94899,19.942742,0.031317988,0.095353803,0.047676902,True,True,True,True
+C,10,5,0.023264805,0.13214397,23.717164,23.706233,0.046086189,0.095353803,0.047676902,True,True,True,True
+Off,5,2.5,0.0040882911,0.0064048295,0,0,0,0.047676902,0.023838451,True,True,True,True
+A,5,2.5,0.0040882911,0.0064048295,3.75,3.75,0,0.047676902,0.023838451,True,True,True,True
+B,5,2.5,0.004624444,0.024540457,19.942742,19.93962,0.015653769,0.047676902,0.023838451,True,True,True,True
+C,5,2.5,0.011437525,0.065039612,23.706233,23.700769,0.023050354,0.047676902,0.023838451,True,True,True,True

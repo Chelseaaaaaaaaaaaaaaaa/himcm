@@ -1,0 +1,65 @@
+{
+  "created_date": "2026-11-11",
+  "generation_mode": "Built-in image_gen.imagegen",
+  "status": "Generated engineering concept illustrations; no executed simulation or editable CAD is claimed.",
+  "initial_prompts": "prompts.md",
+  "targeted_refinement_prompts": "refinement_prompts.md",
+  "model_guide": "MODEL_GUIDE.md",
+  "images": [
+    {
+      "id": "01_canopy_design",
+      "title": "Solar\u2013comfort canopy design",
+      "file": "01_canopy_design.png",
+      "source": "/Users/xujunhua/.codex/generated_images/01a1c950-d770-79e0-94c1-8bec4d0b99cc/exec-bb6d921a-b2ba-4cb9-a1d0-a2be3b1bd3f2.png",
+      "refined": true,
+      "width_px": 1536,
+      "height_px": 1024,
+      "bytes": 2782610,
+      "sha256": "55b7468a9205100c2761e86d8e8ec4012980703486d0562d8248dee09136d4ad"
+    },
+    {
+      "id": "02_passenger_exposure",
+      "title": "Passenger thermal journeys",
+      "file": "02_passenger_exposure.png",
+      "source": "/Users/xujunhua/.codex/generated_images/01a1c950-d770-79e0-94c1-8bec4d0b99cc/exec-156188cd-88a8-4378-a967-169f20934275.png",
+      "refined": true,
+      "width_px": 1536,
+      "height_px": 1024,
+      "bytes": 2454637,
+      "sha256": "75cb11319d3ced07c67718e5ebbd56523f9dca3ebbbed0f8da9123a7811d681e"
+    },
+    {
+      "id": "03_spatial_microclimate",
+      "title": "Three-dimensional station microclimate",
+      "file": "03_spatial_microclimate.png",
+      "source": "/Users/xujunhua/.codex/generated_images/01a1c950-d770-79e0-94c1-8bec4d0b99cc/exec-d8aa8293-8ee7-4105-9938-5d96deb1a497.png",
+      "refined": true,
+      "width_px": 1536,
+      "height_px": 1024,
+      "bytes": 2310109,
+      "sha256": "15dfd7888298527f7f959aeaa3e19d4bb33b7ec4593efd39ea6e3c5dda51e321"
+    },
+    {
+      "id": "04_freezer_product_model",
+      "title": "Exploded freezer and product heat transfer",
+      "file": "04_freezer_product_model.png",
+      "source": "/Users/xujunhua/.codex/generated_images/01a1c950-d770-79e0-94c1-8bec4d0b99cc/exec-628bfe4e-7f58-4c8f-9d5b-ae1f8e5a125a.png",
+      "refined": true,
+      "width_px": 1536,
+      "height_px": 1024,
+      "bytes": 2120516,
+      "sha256": "f5d1d68d3244ceef90fa62032a2b385cdc9b4fb4001fca57f869d070b3e02085"
+    },
+    {
+      "id": "05_predictive_cooling",
+      "title": "Crowd-responsive predictive cooling",
+      "file": "05_predictive_cooling.png",
+      "source": "/Users/xujunhua/.codex/generated_images/01a1c950-d770-79e0-94c1-8bec4d0b99cc/exec-556ecb46-a638-43df-94c9-0334d7f3cbfe.png",
+      "refined": false,
+      "width_px": 1536,
+      "height_px": 1024,
+      "bytes": 2323933,
+      "sha256": "3e97377c69a109fcc36de9a0902671cd826e774f6bf1c8e4b27bdb97fb70c32a"
+    }
+  ]
+}
