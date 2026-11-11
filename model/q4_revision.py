@@ -376,12 +376,329 @@ def _summary_row(ctx, policy, frame, support, *, scenario_id, scenario_label,
     }
 
 
-def _make_figures(policy_table, hot_data, figures_dir):
+MATCHED_SERVICE_FLOORS_PCT = (50, 75, 90, 100)
+MATCHED_ATTAINMENT_FLOORS_PCT = (0, 5, 10)
+
+
+def _matched_policies(policies):
+    """Return the off control and the three schedules on one A:65% deployment."""
+    chosen = {"off": next(p for p in policies if p["deployment_key"] == "off")}
+    for role, schedule in (("full", "full"), ("occupied", "occupied"), ("busy50", "busy50")):
+        matches = [p for p in policies
+                   if p["deployment_key"] == "A:65%" and p["schedule"] == schedule]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one A:65% {schedule} policy, found {len(matches)}.")
+        chosen[role] = matches[0]
+    reference = chosen["full"]
+    for role in ("occupied", "busy50"):
+        candidate = chosen[role]
+        if candidate["systems"] != reference["systems"] or candidate["units"] != reference["units"]:
+            raise AssertionError(f"Matched {role} policy does not share the full-on deployment.")
+    return chosen
+
+
+def _window_runtime_h(frame, active_mask):
+    rows = frame.loc[active_mask, ["timestamp_local", "zone_id", "on"]].copy()
+    if rows.empty:
+        return 0
+    rows["local_date"] = pd.to_datetime(rows.timestamp_local).dt.date
+    return int(rows.groupby(["local_date", "zone_id"], sort=False).on.sum().max())
+
+
+def _matched_metrics_row(ctx, policy, role, frame, metrics, *, window_type,
+                         scenario_id, scenario_label, start, end, support_basis,
+                         active_mask, reference_service):
+    selected = frame.loc[active_mask].reset_index(drop=True)
+    window_energy = float(selected.energy_kwh.sum())
+    window_water = float(selected.water_l.sum())
+    costs = _cost_lines(policy, window_energy, window_water) if window_type == "season" else {}
+    limits = LIMITS[ctx["venue"]["id"]]
+    runtime = _window_runtime_h(selected, selected.active.to_numpy())
+    energy_pass = (window_energy <= limits["energy_cap_kwh"] + EPS
+                   if window_type == "season" else None)
+    budget_pass = (costs["season_cost_usd"] <= limits["budget_usd"] + EPS
+                   if window_type == "season" else None)
+    experience = {
+        "coverage_gate_pass": (pd.notna(metrics["effective_coverage"])
+                               and metrics["effective_coverage"] >= SETTINGS["minimum_coverage"] - EPS),
+        "mean_drop_gate_pass": (pd.notna(metrics["mean_useful_drop_c"])
+                                and metrics["mean_useful_drop_c"] >= SETTINGS["minimum_mean_drop_c"] - EPS),
+        "worsened_gate_pass": (pd.notna(metrics["worsened_fraction"])
+                               and metrics["worsened_fraction"] <= SETTINGS["maximum_worsened_fraction"] + EPS),
+        "runtime_gate_pass": runtime <= SETTINGS["maximum_daily_runtime_h"],
+        "service_measure_pass": pd.notna(metrics["service_person_c_h"]),
+    }
+    experience_pass = all(experience.values())
+    model_eligible = (experience_pass and bool(energy_pass) and bool(budget_pass)
+                      if window_type == "season" else None)
+    retention = (metrics["service_person_c_h"] / reference_service
+                 if pd.notna(reference_service) and reference_service > EPS
+                 and pd.notna(metrics["service_person_c_h"]) else np.nan)
+    current_failures = [name for name, passed in experience.items() if not passed]
+    if window_type == "season":
+        if not energy_pass:
+            current_failures.append("season_energy_cap")
+        if not budget_pass:
+            current_failures.append("season_budget")
+    row = {
+        "venue_id": ctx["venue"]["id"], "window_type": window_type,
+        "scenario_id": scenario_id, "scenario_label": scenario_label,
+        "window_start": start, "window_end": end, "support_basis": support_basis,
+        "matched_role": role, "policy_id": policy["policy_id"], "policy_label": policy["label"],
+        "schedule": policy["schedule"], "deployment_key": policy["deployment_key"],
+        "systems": "/".join("ABC"[int(i)] for i in policy["systems"]),
+        "zone_units": "/".join(map(str, policy["units"])),
+        "units_total": int(sum(policy["units"])),
+        "service_reference_policy_id": "P010", "service_reference_person_c_h": reference_service,
+        "service_person_c_h": metrics["service_person_c_h"],
+        "service_retention_vs_full": retention,
+        "comparison_zone_hours": metrics["comparison_zone_hours"],
+        "comparison_hours": metrics["comparison_hours"],
+        "comparison_person_hours": metrics["person_hours"],
+        "comparison_energy_kwh": metrics["comparison_energy_kwh"],
+        "efficiency_person_c_h_per_kwh": metrics["efficiency_person_c_h_per_kwh"],
+        "total_person_hours": metrics["total_person_hours"],
+        "unknown_person_hours": metrics["unknown_person_hours"],
+        "individual_unevaluable_person_hours": metrics["unevaluable_person_hours"],
+        "eligible_hot_person_hours": metrics["eligible_hot_person_hours"],
+        "effective_person_hours": metrics["effective_person_hours"],
+        "target_met_person_hours": metrics["target_met_person_hours"],
+        "unmet_target_person_hours": metrics["unmet_target_person_hours"],
+        "target_attainment_fraction": metrics["target_attainment_fraction"],
+        "effective_coverage": metrics["effective_coverage"],
+        "mean_useful_drop_c": metrics["mean_useful_drop_c"],
+        "worsened_fraction": metrics["worsened_fraction"],
+        "max_daily_runtime_h": runtime,
+        **experience,
+        "current_experience_gates_pass": experience_pass,
+        "energy_kwh": window_energy, "water_l": window_water,
+        "electricity_cost_usd": window_energy * SETTINGS["electricity_usd_kwh"],
+        "water_cost_usd": window_water * SETTINGS["water_usd_l"],
+        "operating_cost_usd": (window_energy * SETTINGS["electricity_usd_kwh"]
+                                + window_water * SETTINGS["water_usd_l"]),
+        "resource_gates_applicable": window_type == "season",
+        "energy_cap_pass": energy_pass, "budget_pass": budget_pass,
+        "energy_cap_kwh": limits["energy_cap_kwh"] if window_type == "season" else np.nan,
+        "budget_usd": limits["budget_usd"] if window_type == "season" else np.nan,
+        "energy_cap_margin_kwh": (limits["energy_cap_kwh"] - window_energy
+                                  if window_type == "season" else np.nan),
+        "budget_margin_usd": (limits["budget_usd"] - costs["season_cost_usd"]
+                              if window_type == "season" else np.nan),
+        "capital_usd": costs.get("capital_usd", np.nan),
+        "maintenance_usd": costs.get("maintenance_usd", np.nan),
+        "season_cost_usd": costs.get("season_cost_usd", np.nan),
+        "model_eligible": model_eligible,
+        "protection_status": "threshold_unconfirmed",
+        "protection_status_note": "No operator-approved protection threshold supplied; metrics are diagnostic only.",
+        "current_gate_failures": ";".join(current_failures),
+    }
+    return row
+
+
+def _matched_comparison_tables(venues, policies_by_venue, frames_by_venue,
+                               base_contexts, hot_data):
+    requirement_rows, gap_parts = [], []
+    role_order = ("off", "full", "occupied", "busy50")
+    for venue in venues:
+        venue_id = venue["id"]
+        chosen = _matched_policies(policies_by_venue[venue_id])
+        policies = {role: chosen[role] for role in role_order}
+        frames = {role: frames_by_venue[venue_id][policy["policy_id"]]
+                  for role, policy in policies.items()}
+        support = q3.common_support(list(frames.values()))
+        if not support.any():
+            raise ValueError(f"No common support for matched Q4 policies at {venue_id}.")
+        full = frames["full"]
+        season_active = full.active.to_numpy()
+        season_times = pd.to_datetime(full.loc[season_active, "timestamp_local"])
+        season_dates = season_times.dt.date
+        season_start, season_end = min(season_dates).isoformat(), max(season_dates).isoformat()
+        season_metrics = {role: q3.summarize(frame, support) for role, frame in frames.items()}
+        reference = season_metrics["full"]["service_person_c_h"]
+        season_masks = {role: season_active.copy() for role in role_order}
+        requirement_rows.extend(_matched_requirement_rows(
+            venue_id, policies, frames, season_metrics, season_masks,
+            window_type="season", scenario_id="season", scenario_label="Full active season",
+            start=season_start, end=season_end, support_basis="matched_four_policy_common",
+            reference=reference, ctx=base_contexts[venue_id]))
+        gap_parts.extend(_matched_zone_gap_rows(
+            venue_id, policies, frames, support, season_masks, window_type="season",
+            scenario_id="season", scenario_label="Full active season", start=season_start,
+            end=season_end, support_basis="matched_four_policy_common"))
+
+        for scenario_id, item in hot_data[venue_id].items():
+            hot_policies = {
+                "off": next(p for p in policies_by_venue[venue_id] if p["policy_id"] == "P000"),
+                "full": next(p for p in policies_by_venue[venue_id]
+                             if p["deployment_key"] == "A:65%" and p["schedule"] == "full"),
+                "occupied": next(p for p in policies_by_venue[venue_id]
+                                 if p["deployment_key"] == "A:65%" and p["schedule"] == "occupied"),
+                "busy50": next(p for p in policies_by_venue[venue_id]
+                               if p["deployment_key"] == "A:65%" and p["schedule"] == "busy50"),
+            }
+            hot_frames = {role: item["frames"][policy["policy_id"]]
+                          for role, policy in hot_policies.items()}
+            if (hot_policies["full"]["systems"] != hot_policies["occupied"]["systems"]
+                    or hot_policies["full"]["units"] != hot_policies["occupied"]["units"]
+                    or hot_policies["full"]["units"] != hot_policies["busy50"]["units"]):
+                raise AssertionError(f"Hot replay matched deployment changed at {venue_id}/{scenario_id}.")
+            hot_dates = item["hot_dates"]
+            hot_start, hot_end = min(hot_dates).isoformat(), max(hot_dates).isoformat()
+            hot_masks = {}
+            for role, frame in hot_frames.items():
+                dates = pd.to_datetime(frame.timestamp_local).dt.date.to_numpy()
+                hot_masks[role] = frame.active.to_numpy() & np.isin(dates, hot_dates)
+            hot_support = item["support"]
+            hot_metrics = {}
+            for role, frame in hot_frames.items():
+                window = frame.loc[hot_masks[role]].reset_index(drop=True)
+                hot_metrics[role] = q3.summarize(window, hot_support[hot_masks[role]])
+            requirement_rows.extend(_matched_requirement_rows(
+                venue_id, hot_policies, hot_frames, hot_metrics, hot_masks,
+                window_type="hot_window", scenario_id=scenario_id,
+                scenario_label=item["scenario_label"], start=hot_start, end=hot_end,
+                support_basis="all_replay_scenarios_common", reference=hot_metrics["full"]["service_person_c_h"],
+                ctx=item["ctx"]))
+            gap_parts.extend(_matched_zone_gap_rows(
+                venue_id, hot_policies, hot_frames, hot_support, hot_masks,
+                window_type="hot_window", scenario_id=scenario_id,
+                scenario_label=item["scenario_label"], start=hot_start, end=hot_end,
+                support_basis="all_replay_scenarios_common"))
+    return pd.DataFrame(requirement_rows), pd.concat(gap_parts, ignore_index=True)
+
+
+def _matched_requirement_rows(venue_id, policies, frames, metrics, masks, *,
+                              window_type, scenario_id, scenario_label, start, end,
+                              support_basis, reference, ctx):
+    rows = []
+    for role, policy in policies.items():
+        frame, metric = frames[role], metrics[role]
+        mask = masks[role]
+        base = _matched_metrics_row(
+            ctx, policy, role, frame, metric, window_type=window_type,
+            scenario_id=scenario_id, scenario_label=scenario_label, start=start, end=end,
+            support_basis=support_basis, active_mask=mask, reference_service=reference)
+        # Reuse the already-calculated window metrics; the helper also owns the shared cost/gate schema.
+        for service_pct in MATCHED_SERVICE_FLOORS_PCT:
+            service_floor = reference * service_pct / 100. if pd.notna(reference) else np.nan
+            service = metric["service_person_c_h"]
+            service_pass = pd.notna(service) and pd.notna(service_floor) and service + EPS >= service_floor
+            for attainment_pct in MATCHED_ATTAINMENT_FLOORS_PCT:
+                attainment_floor = attainment_pct / 100.
+                attainment = metric["target_attainment_fraction"]
+                attainment_pass = pd.notna(attainment) and attainment + EPS >= attainment_floor
+                failures = [item for item in base["current_gate_failures"].split(";") if item]
+                if not service_pass:
+                    failures.append("service_retention_floor")
+                if not attainment_pass:
+                    failures.append("target_attainment_floor")
+                current_pass = bool(base["current_experience_gates_pass"])
+                resource_pass = (base["energy_cap_pass"] and base["budget_pass"]
+                                 if window_type == "season" else True)
+                diagnostic_pass = bool(current_pass and service_pass and attainment_pass and resource_pass)
+                row = dict(base)
+                row.update({
+                    "service_floor_pct": service_pct,
+                    "service_floor_person_c_h": service_floor,
+                    "service_floor_pass": bool(service_pass),
+                    "service_floor_gap_person_c_h": (service - service_floor
+                                                      if pd.notna(service) and pd.notna(service_floor) else np.nan),
+                    "attainment_floor_pct": attainment_pct,
+                    "attainment_floor_fraction": attainment_floor,
+                    "attainment_floor": attainment_floor,
+                    "attainment_floor_pass": bool(attainment_pass),
+                    "attainment_floor_gap_fraction": (attainment - attainment_floor
+                                                      if pd.notna(attainment) else np.nan),
+                    "diagnostic_pass": diagnostic_pass,
+                    "failed_gates": ";".join(failures),
+                    "coverage_gate_gap_fraction": (metric["effective_coverage"] - SETTINGS["minimum_coverage"]
+                                                    if pd.notna(metric["effective_coverage"]) else np.nan),
+                    "mean_drop_gate_gap_c": (metric["mean_useful_drop_c"] - SETTINGS["minimum_mean_drop_c"]
+                                             if pd.notna(metric["mean_useful_drop_c"]) else np.nan),
+                    "worsened_gate_margin_fraction": (SETTINGS["maximum_worsened_fraction"] - metric["worsened_fraction"]
+                                                      if pd.notna(metric["worsened_fraction"]) else np.nan),
+                    "runtime_gate_margin_h": SETTINGS["maximum_daily_runtime_h"] - base["max_daily_runtime_h"],
+                    "energy_cap_shortfall_kwh": (max(0., -base["energy_cap_margin_kwh"])
+                                                 if pd.notna(base["energy_cap_margin_kwh"]) else np.nan),
+                    "budget_shortfall_usd": (max(0., -base["budget_margin_usd"])
+                                            if pd.notna(base["budget_margin_usd"]) else np.nan),
+                })
+                rows.append(row)
+    return rows
+
+
+def _matched_zone_gap_rows(venue_id, policies, frames, support, masks, *, window_type,
+                           scenario_id, scenario_label, start, end, support_basis):
+    full = frames["full"]
+    full_mask = masks["full"]
+    full_rows = full.loc[full_mask].copy().reset_index(drop=True)
+    full_rows["matched_common_support"] = support[full_mask]
+    keys = ["timestamp_local", "zone_id"]
+    full_fields = full_rows[keys + ["matched_common_support", "person_hours", "service_person_c_h",
+                                   "target_met_person_hours", "set_domain_valid"]].rename(columns={
+        "person_hours": "full_person_hours",
+        "service_person_c_h": "full_service_person_c_h",
+        "target_met_person_hours": "full_target_met_person_hours",
+        "set_domain_valid": "full_individually_evaluable",
+    })
+    parts = []
+    for role, policy in policies.items():
+        frame, mask = frames[role], masks[role]
+        part = frame.loc[mask].copy().reset_index(drop=True)
+        part["matched_common_support"] = support[mask]
+        fields = part[keys + ["matched_common_support", "person_hours", "service_person_c_h",
+                             "target_met_person_hours", "set_domain_valid", "on", "energy_kwh", "water_l"]].rename(columns={
+            "person_hours": "policy_person_hours",
+            "service_person_c_h": "policy_service_person_c_h",
+            "target_met_person_hours": "policy_target_met_person_hours",
+            "set_domain_valid": "policy_individually_evaluable",
+            "on": "equipment_on",
+            "energy_kwh": "policy_energy_kwh",
+            "water_l": "policy_water_l",
+        })
+        joined = fields.merge(full_fields, on=keys + ["matched_common_support"],
+                              how="left", validate="one_to_one")
+        common = joined.matched_common_support.to_numpy(dtype=bool)
+        valid_service = common & joined.full_service_person_c_h.notna().to_numpy() & joined.policy_service_person_c_h.notna().to_numpy()
+        joined["service_gap_person_c_h"] = np.where(
+            valid_service, joined.full_service_person_c_h - joined.policy_service_person_c_h, np.nan)
+        joined["full_unmet_target_person_hours"] = np.where(
+            common, joined.full_person_hours - joined.full_target_met_person_hours, np.nan)
+        joined["policy_unmet_target_person_hours"] = np.where(
+            common, joined.policy_person_hours - joined.policy_target_met_person_hours, np.nan)
+        joined["target_met_gap_person_hours_policy_minus_full"] = np.where(
+            common, joined.policy_target_met_person_hours - joined.full_target_met_person_hours, np.nan)
+        joined["unmet_gap_person_hours_policy_minus_full"] = np.where(
+            common, joined.policy_unmet_target_person_hours - joined.full_unmet_target_person_hours, np.nan)
+        joined["full_unknown_person_hours"] = np.where(common, 0., joined.full_person_hours)
+        joined["policy_unknown_person_hours"] = np.where(common, 0., joined.policy_person_hours)
+        joined["policy_individual_unevaluable_person_hours"] = np.where(
+            joined.policy_individually_evaluable.to_numpy(dtype=bool), 0., joined.policy_person_hours)
+        joined["policy_common_support_excluded_person_hours"] = np.where(
+            common | ~joined.policy_individually_evaluable.to_numpy(dtype=bool), 0., joined.policy_person_hours)
+        joined.insert(0, "venue_id", venue_id)
+        joined.insert(1, "window_type", window_type)
+        joined.insert(2, "scenario_id", scenario_id)
+        joined.insert(3, "scenario_label", scenario_label)
+        joined.insert(4, "window_start", start)
+        joined.insert(5, "window_end", end)
+        joined.insert(6, "support_basis", support_basis)
+        joined.insert(7, "matched_role", role)
+        joined.insert(8, "policy_id", policy["policy_id"])
+        joined.insert(9, "policy_label", policy["label"])
+        parts.append(joined)
+    return parts
+
+
+def _make_figures(policy_table, hot_data, figures_dir, matched_requirements, hot_table):
     figures_dir.mkdir(parents=True, exist_ok=True)
     venues = list(policy_table.venue_id.drop_duplicates())
 
-    fig, axes = plt.subplots(1, len(venues), figsize=(13, 5.1), constrained_layout=True, squeeze=False)
-    for ax, venue_id in zip(axes[0], venues):
+    fig, axes = plt.subplots(2, len(venues), figsize=(13, 8.0),
+                             gridspec_kw={"height_ratios": [3.0, 1.55]},
+                             constrained_layout=True, squeeze=False)
+    for column, venue_id in enumerate(venues):
+        ax = axes[0, column]
         group = policy_table.loc[policy_table.venue_id.eq(venue_id)]
         limits = LIMITS[venue_id]
         infeasible = group.loc[~group.eligible]
@@ -401,7 +718,7 @@ def _make_figures(policy_table, hot_data, figures_dir):
             if not selected.empty:
                 ax.scatter(selected.energy_kwh, selected.service_person_c_h / 1000.,
                            marker="*", s=230, c="#ed8b23", edgecolor="black", linewidth=.7,
-                           label="Recommended", zorder=6)
+                           label="Default model choice", zorder=6)
             fig.colorbar(cloud, ax=ax, label="Effective coverage")
         ax.axvline(limits["energy_cap_kwh"], color="#b53a3a", linestyle="--", linewidth=1.3,
                    label=f"Energy cap: {limits['energy_cap_kwh']:,.0f} kWh")
@@ -412,12 +729,54 @@ def _make_figures(policy_table, hot_data, figures_dir):
                     ha="center", va="center", color="#9b3939", weight="bold")
         ax.grid(alpha=.18)
         ax.legend(fontsize=7, loc="best")
-    fig.suptitle("Q4 policy trade-offs — Pareto set is computed only after all default constraints", fontsize=12)
+        panel = axes[1, column]
+        req = matched_requirements.loc[
+            matched_requirements.venue_id.eq(venue_id)
+            & matched_requirements.window_type.eq("season")
+            & matched_requirements.scenario_id.eq("season")]
+        roles = ["off", "full", "occupied", "busy50"]
+        role_labels = []
+        matrix = np.zeros((len(roles), len(MATCHED_SERVICE_FLOORS_PCT) * len(MATCHED_ATTAINMENT_FLOORS_PCT)))
+        xlabels = []
+        combos = [(service_pct, attainment_pct)
+                  for service_pct in MATCHED_SERVICE_FLOORS_PCT
+                  for attainment_pct in MATCHED_ATTAINMENT_FLOORS_PCT]
+        for j, (service_pct, attainment_pct) in enumerate(combos):
+            xlabels.append(f"{service_pct}/{attainment_pct}")
+        for i, role in enumerate(roles):
+            role_rows = req.loc[req.matched_role.eq(role)]
+            if role_rows.empty:
+                role_labels.append(role)
+                continue
+            first = role_rows.iloc[0]
+            role_labels.append(f"{role} · {first.energy_kwh:,.0f} kWh")
+            for j, (service_pct, attainment_pct) in enumerate(combos):
+                match = role_rows.loc[role_rows.service_floor_pct.eq(service_pct)
+                                      & role_rows.attainment_floor_pct.eq(attainment_pct)]
+                if not match.empty:
+                    matrix[i, j] = float(bool(match.iloc[0].diagnostic_pass))
+        panel.imshow(matrix, aspect="auto", interpolation="nearest", vmin=0, vmax=1,
+                     cmap=matplotlib.colors.ListedColormap(["#e5e9ed", "#2b8c7e"]))
+        for i in range(matrix.shape[0]):
+            for j in range(matrix.shape[1]):
+                panel.text(j, i, "✓" if matrix[i, j] else "×", ha="center", va="center",
+                           color="white" if matrix[i, j] else "#536879", fontsize=8, weight="bold")
+        panel.set(yticks=np.arange(len(roles)), yticklabels=role_labels,
+                  xticks=np.arange(len(xlabels)), xticklabels=xlabels,
+                  title="Matched policies · diagnostic pass only", xlabel="Full-on service floor % / target-attainment floor %")
+        panel.tick_params(axis="x", labelrotation=0, labelsize=6.5)
+        panel.tick_params(axis="y", labelsize=7)
+        panel.set_xticks(np.arange(-.5, len(xlabels), 1), minor=True)
+        panel.set_yticks(np.arange(-.5, len(roles), 1), minor=True)
+        panel.grid(which="minor", color="white", linewidth=1.2)
+        panel.tick_params(which="minor", bottom=False, left=False)
+    fig.suptitle("Q4 policy trade-offs — lower panels use illustrative thresholds; protection status is unconfirmed",
+                 fontsize=12)
     fig.savefig(figures_dir / "q4_tradeoff.png", dpi=180)
     plt.close(fig)
 
     _plot_schedule(hot_data, figures_dir)
-    _plot_public_efficiency(policy_table, figures_dir)
+    _plot_public_efficiency(hot_table, figures_dir)
 
 
 def plot_energy_service_frontier(epsilon_table, figures_dir):
@@ -470,10 +829,18 @@ def _plot_schedule(hot_data, figures_dir):
     for ax, (venue_id, case_id) in zip(axes.flat, cases):
         item = hot_data[venue_id][case_id]
         dates, ctx = item["hot_dates"], item["ctx"]
-        frame = item["frames"][item["schedule_policy"]["policy_id"]]
+        policy = item["schedule_policy"]
+        frame = item["frames"][policy["policy_id"]]
+        full = item["frames"][item["full_policy"]["policy_id"]]
         in_window = pd.to_datetime(frame.timestamp_local).dt.date.isin(dates) & frame.active
         subset = frame.loc[in_window].copy()
-        support = item["support"][in_window.to_numpy()]
+        subset["matched_common_support"] = item["support"][in_window.to_numpy()]
+        full_part = full.loc[in_window.to_numpy(), ["timestamp_local", "zone_id", "service_person_c_h"]].rename(
+            columns={"service_person_c_h": "full_service_person_c_h"})
+        subset = subset.merge(full_part, on=["timestamp_local", "zone_id"], how="left", validate="one_to_one")
+        support = subset.matched_common_support.to_numpy(dtype=bool)
+        subset["relative_full_service_gap_person_c_h"] = np.where(
+            support, subset.full_service_person_c_h - subset.service_person_c_h, np.nan)
         subset["unknown"] = (~support) & subset.person_hours.gt(0)
         subset["unmet"] = support & (subset.person_hours - subset.target_met_person_hours).gt(1e-8)
         times = pd.Index(subset.timestamp_local.drop_duplicates())
@@ -487,12 +854,18 @@ def _plot_schedule(hot_data, figures_dir):
         for field, marker, color in [("unmet", ".", "#e58a22"), ("unknown", "x", "#78388a")]:
             iy, ix = np.where(matrix(field).to_numpy())
             ax.scatter(ix, iy, marker=marker, s=12, color=color, linewidths=.8)
+        gap_matrix = matrix("relative_full_service_gap_person_c_h").to_numpy(dtype=float)
+        iy, ix = np.where(gap_matrix > EPS)
+        if len(ix):
+            ax.scatter(ix, iy, marker="o", s=np.clip(14 + 3 * np.sqrt(gap_matrix[iy, ix]), 14, 76),
+                       facecolors="none", edgecolors="#b53a3a", linewidths=.8)
         first_by_day = [0] + [i for i in range(1, len(times)) if times[i].date() != times[i - 1].date()]
         middle_by_day = [(i + j - 1) / 2 for i, j in zip(first_by_day, first_by_day[1:] + [len(times)])]
         ax.set_xticks(middle_by_day, [times[i].strftime("%b %d") for i in first_by_day])
         ax.set_yticks(np.arange(len(zones)), zones, fontsize=8)
         city = "Abu Dhabi" if venue_id.startswith("abu_") else "Miami"
-        ax.set_title(f"{city} · {names[case_id]}", fontsize=10)
+        gap_total = subset.loc[support, "relative_full_service_gap_person_c_h"].sum()
+        ax.set_title(f"{city} · {names[case_id]} · P010−P011 service gap {gap_total:,.0f}", fontsize=9)
         for i in first_by_day[1:]:
             ax.axvline(i - .5, color="white", linewidth=1.2)
     key = axes.flat[-1]
@@ -502,42 +875,60 @@ def _plot_schedule(hot_data, figures_dir):
         Patch(facecolor="#edf0f3", label="Equipment off"),
         Line2D([], [], color="#e58a22", marker=".", linestyle="None", label="Some visitor time above target"),
         Line2D([], [], color="#78388a", marker="x", linestyle="None", label="Occupied time unevaluable"),
+        Line2D([], [], color="#b53a3a", marker="o", markerfacecolor="none", linestyle="None",
+               label="P011 below P010 (larger circle = larger service gap)"),
     ], loc="center", fontsize=9)
-    fig.suptitle("Hot-period replay of the frozen P011 visitor schedule\n"
-                 "Columns progress through operating hours in local time", fontsize=12)
+    fig.suptitle("Hot-period replay of frozen P011 busy50\n"
+                 "Red circles mark same-hour service loss versus full-on P010; size shows person·°C·h gap", fontsize=11)
     fig.savefig(figures_dir / "q4_schedule.png", dpi=180)
     plt.close(fig)
 
 
-def _plot_public_efficiency(policy_table, figures_dir):
-    venues = list(policy_table.venue_id.drop_duplicates())
-    fig, axes = plt.subplots(2, len(venues), figsize=(10.4, 6.4), layout="constrained")
-    labels = ["Original fans", "Larger layout, full", "Larger layout, scheduled"]
-    ids = ["P001", "P010", "P011"]
-    for index, venue_id in enumerate(venues):
-        top, bottom = axes[:, index]
-        group = policy_table.loc[policy_table.venue_id.eq(venue_id)].set_index("policy_id").loc[ids]
-        x = np.arange(len(ids))
-        bars = top.bar(x, group.efficiency_person_c_h_per_kwh,
-                       color=["#6b8191", "#287a8a", "#e88a28"], width=.6)
-        top.bar_label(bars, fmt="%.1f", padding=2, fontsize=8)
-        top.margins(y=.16)
-        city = "Abu Dhabi amphitheatre" if venue_id.startswith("abu_") else "Miami station"
-        top.set(title=city, ylabel="Service (person °C h / kWh)", xticks=x, xticklabels=[])
-        unmet = group.unmet_target_person_hours
-        bottom.bar(x, unmet, color="#bd6b2f", width=.6, label="Above the modeled target")
-        bottom.bar(x, group.unknown_person_hours, bottom=unmet, color="#78388a",
-                   width=.6, label="Unevaluable")
-        bottom.set(ylabel="Visitor time (person-hours)", xticks=x, xticklabels=labels)
-        bottom.tick_params(axis="x", labelsize=8)
-        for ax in (top, bottom):
-            ax.grid(axis="y", alpha=.2)
-    axes[1, 0].legend(loc="lower left", fontsize=8)
-    fig.suptitle("What does a kilowatt-hour buy?\nService and electricity share the same comparison window.",
-                 fontsize=12)
+def _plot_public_efficiency(hot_table, figures_dir):
+    venue_id = "abu_dhabi_amphitheatre"
+    group = hot_table.loc[hot_table.venue_id.eq(venue_id)
+                          & hot_table.scenario_id.eq("base")
+                          & hot_table.policy_id.isin(["P000", "P010", "P011"])]
+    group = group.set_index("policy_id").loc[["P000", "P010", "P011"]]
+    labels = ["Off\nP000", "Full\nP010", "busy50\nP011"]
+    colors = ["#788b9a", "#287a8a", "#e88b28"]
+    x = np.arange(len(labels))
+    energy = group.window_energy_kwh.to_numpy(dtype=float)
+    efficiency = group.window_efficiency_person_c_h_per_kwh.to_numpy(dtype=float)
+    fig, axes = plt.subplots(1, 2, figsize=(10.6, 4.8), layout="constrained")
+    ax = axes[0]
+    valid = np.isfinite(efficiency)
+    bars = ax.bar(x[valid], efficiency[valid], color=np.asarray(colors)[valid], width=.62)
+    ax.bar_label(bars, fmt="%.1f", padding=3, fontsize=9)
+    ax.text(x[0], .15, "—", ha="center", va="bottom", color="#536879", fontsize=10)
+    ax.set_xlim(-.5, 2.5)
+    ax.set(xticks=x, xticklabels=labels,
+           ylabel="Useful service / comparable kWh\n(person·°C·h per kWh)", title="Service per kWh")
+    ax.grid(axis="y", alpha=.2)
+
+    ax = axes[1]
+    met = group.window_target_met_person_hours.to_numpy(dtype=float)
+    unmet = group.window_unmet_target_person_hours.to_numpy(dtype=float)
+    unknown = group.window_unknown_person_hours.to_numpy(dtype=float)
+    ax.bar(x, met, color="#287a8a", width=.62, label="Met modeled 26°C target")
+    ax.bar(x, unmet, bottom=met, color="#bd6b2f", width=.62, label="Above modeled target")
+    ax.bar(x, unknown, bottom=met + unmet, color="#78388a", width=.62,
+           label="Unknown / outside common support")
+    max_total = float(np.max(met + unmet + unknown))
+    ax.set_ylim(0, max_total * 1.3 if max_total > 0 else 1)
+    for index, row in enumerate(group.itertuples()):
+        total = met[index] + unmet[index] + unknown[index]
+        ax.text(x[index], total + max(total * .025, 5), f"{row.window_energy_kwh:.1f} kWh",
+                ha="center", va="bottom", fontsize=8)
+    ax.set(xticks=x, xticklabels=labels, ylabel="Visitor time (person-hours)",
+           title="Comfort accounting · full-window modeled kWh above bars")
+    ax.grid(axis="y", alpha=.2)
+    ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1.0), fontsize=7)
+    start, end = group.hot_window_start.iloc[0], group.hot_window_end.iloc[0]
+    fig.suptitle(f"Abu Dhabi hot-window base · {start} to {end}\n"
+                 "Same three dates; unknown exposure is shown separately.", fontsize=11)
     fig.savefig(figures_dir / "q5_per_kwh.png", dpi=180)
     plt.close(fig)
-
 
 def _hot_window_replay(venues, weather, base_contexts, policies_by_venue, busy_by_venue):
     rows, zone_rows, hot_data = [], [], {}
@@ -584,6 +975,8 @@ def _hot_window_replay(venues, weather, base_contexts, policies_by_venue, busy_b
             "support": common_by_venue[venue_id],
             # P011 is pre-registered before the August holdout and its busy50 hours are frozen in June–July.
             "schedule_policy": next(p for p in case["policies"] if p["policy_id"] == "P011"),
+            "full_policy": next(p for p in case["policies"]
+                                if p["deployment_key"] == "A:65%" and p["schedule"] == "full"),
         }
         support = common_by_venue[venue_id]
         for policy in case["policies"]:
@@ -751,6 +1144,8 @@ def run(out, figures):
     epsilon_table, coverage_table = _sweep_tables(policy_table)
     hot_table, hot_zone_ledger, hot_data = _hot_window_replay(
         q3.venues, weather, base_contexts, policies_by_venue, busy_by_venue)
+    matched_requirements, matched_zone_gaps = _matched_comparison_tables(
+        q3.venues, policies_by_venue, frames_by_venue, base_contexts, hot_data)
 
     policy_table.to_csv(out / "q4_policies.csv", index=False)
     epsilon_table.to_csv(out / "q4_epsilon_sweep.csv", index=False)
@@ -758,7 +1153,9 @@ def run(out, figures):
     pd.concat(zone_ledgers, ignore_index=True).to_csv(out / "q4_zone_ledger.csv", index=False)
     hot_table.to_csv(out / "q4_hot_replay.csv", index=False)
     hot_zone_ledger.to_csv(out / "q4_hot_replay_zones.csv", index=False)
-    _make_figures(policy_table, hot_data, figures)
+    matched_requirements.to_csv(out / "q4_matched_requirements.csv", index=False)
+    matched_zone_gaps.to_csv(out / "q4_matched_zone_gaps.csv", index=False)
+    _make_figures(policy_table, hot_data, figures, matched_requirements, hot_table)
     plot_energy_service_frontier(epsilon_table, figures)
     return policy_table
 
